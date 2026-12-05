@@ -12,7 +12,8 @@ DISCLAIMER = ("CanIPackIt gives general guidance from official biosecurity sourc
               "It is not legal advice, and the officer at the border makes the final decision on every item.")
 
 NAV = [("Checker", "/"), ("Australia", "/australia-food-rules/"), ("UK ban", "/uk-meat-dairy-ban/"),
-       ("USA", "/us-food-declaration/"), ("Declare it", "/declare-it/"), ("About", "/about/")]
+       ("USA", "/us-food-declaration/"), ("Japan", "/japan-food-rules/"), ("Singapore", "/singapore-food-rules/"),
+       ("Declare it", "/declare-it/"), ("About", "/about/")]
 
 
 def head(title, desc, path, ld_extra=""):
@@ -80,20 +81,48 @@ TOOL_HTML = """<section class="tool" id="checker">
     </label>
   </div>
   <div id="cp-result" aria-live="polite"></div>
+  <p class="small"><strong>Two different gates, two different rules.</strong> This checker answers the <em>customs / biosecurity</em> question at arrival. The <em>airport security</em> question on the way out is separate: liquid and gel foods — honey, jam, yoghurt, sauces, pickle in oil — over 100 ml are restricted in cabin bags on most routes whatever the destination's customs verdict, so wet foods belong in checked baggage. A duty-free shop purchase changes neither answer: Japan's quarantine service states plainly that meat bought at an airport shop is still prohibited without an inspection certificate.</p>
 </section>
 <script src="/assets/js/tool.js"></script>"""
 
 PAGES = {}
 
+FAQ_LD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":['
+          '{"@type":"Question","name":"Can I bring honey into the EU?","acceptedAnswer":{"@type":"Answer","text":"Yes, up to 2 kg per person. The European Commission lists honey among the other animal products travellers may bring in up to 2 kg under Regulation 2019/2122. Meat and dairy from outside the EU remain banned. New Zealand, by contrast, refuses traveller-carried honey outright."}},'
+          '{"@type":"Question","name":"Can I bring meat into Japan?","acceptedAnswer":{"@type":"Answer","text":"No, not without an export inspection certificate issued for Japan. Japan MAFF prohibits meat products — including jerky, ham and sausages — and most fresh fruit and vegetables in passenger baggage. Illegal import can bring up to 3 years imprisonment or a fine of up to 3 million yen."}},'
+          '{"@type":"Question","name":"How much meat can I bring into Singapore?","acceptedAnswer":{"@type":"Answer","text":"Up to 5 kg per person, and only from a country the Singapore Food Agency approves for that type of meat. Fish and seafood are allowed up to 5 kg, and shell eggs up to 30 from approved sources only."}},'
+          '{"@type":"Question","name":"Is declaring food ever fined?","acceptedAnswer":{"@type":"Answer","text":"No. In Australia, New Zealand, the United States and Canada, declaring an item costs an inspection and at worst the item itself. The fines — A$728 to A$7,280 in Australia, NZ$400 in New Zealand, up to US$1,000 in the US and up to CAD 1,300 in Canada — are for not declaring."}},'
+          '{"@type":"Question","name":"Can I bring pet food in my luggage?","acceptedAnswer":{"@type":"Answer","text":"It depends on the destination. Pet food is an animal product in biosecurity law: Great Britain and the EU allow pet food from outside their area only where a pet needs it for medical reasons, up to 2 kg in branded unopened packaging. Australia, New Zealand, the US and Canada require it to be declared."}},'
+          '{"@type":"Question","name":"How much food can I bring into Canada for personal use?","acceptedAnswer":{"@type":"Answer","text":"You must declare all food. CFIA personal-use limits are commonly 20 kg per food category per person, with exceptions such as 5 dozen eggs. Undeclared food can bring a monetary penalty of up to CAD 1,300."}}'
+          ']}</script>')
+
+FAQ_HTML = """
+<section>
+  <h2>Questions travellers ask most</h2>
+  <h3>Can I bring honey into the EU?</h3>
+  <p>Yes — up to <strong>2 kg per person</strong>. The European Commission lists honey among the “other animal products” allowed up to 2 kg under Regulation 2019/2122; meat and dairy from outside the EU stay banned. New Zealand is the opposite case: it refuses traveller-carried honey outright.</p>
+  <h3>Can I bring meat into Japan?</h3>
+  <p>No — not without an export inspection certificate issued for Japan. MAFF prohibits meat products (jerky, ham and sausages included) and most fresh fruit and vegetables in passenger baggage, and duty-free purchases are not an exception. Illegal import can bring up to 3 years’ imprisonment or a fine of up to 3 million yen. <a href="/japan-food-rules/">Japan rules →</a></p>
+  <h3>How much meat can I bring into Singapore?</h3>
+  <p>Up to <strong>5 kg per person</strong>, and only from a country the Singapore Food Agency approves for that type of meat — the approved list differs for beef, pork and poultry, and Pakistan and India are not on the main meat lists. Fish and seafood: up to 5 kg. Shell eggs: up to 30, approved sources only. <a href="/singapore-food-rules/">Singapore rules →</a></p>
+  <h3>Is declaring food ever fined?</h3>
+  <p>No. Declaring costs an inspection and, at worst, the item. The fines in this guide — Australia A$728–A$7,280, New Zealand NZ$400, US up to $1,000, Canada up to CAD 1,300 — are for <em>not</em> declaring. <a href="/declare-it/">The fine table →</a></p>
+  <h3>Can I bring pet food in my luggage?</h3>
+  <p>Pet food is an animal product in biosecurity law, not a souvenir. Great Britain and the EU allow it from outside their area only where a pet needs it for medical reasons — up to 2 kg, branded and unopened. Australia, New Zealand, the US and Canada require it declared; Japan, China and South Korea treat meat-based pet food under their meat bans. It is in the checker above — try it.</p>
+  <h3>How much food can I bring into Canada?</h3>
+  <p>Declare all of it. CFIA personal-use limits are commonly <strong>20 kg per food category</strong> per person, with exceptions such as 5 dozen eggs — go over the limit and the excess is treated as a commercial import, not a traveller's snack.</p>
+</section>"""
+
 PAGES["index.html"] = page(
-    "CanIPackIt — Can I Pack This Food? Checker for 15 Destinations",
-    "Check 30 common foods — dates, honey, spices, homemade pickle, meat, cheese — against the biosecurity rules of 15 destinations. Pack it, declare it, or leave it.",
+    "CanIPackIt — Can I Pack This Food? Checker for 16 Destinations",
+    "Check 34 common foods — dates, honey, spices, homemade pickle, meat, cheese, pet food — against the biosecurity rules of 16 destinations, each verdict linked to its official source. Pack it, declare it, or leave it.",
     "/", f"""
 <section class="hero">
   <h1>Can you pack it — <span>or will the border take it?</span></h1>
-  <p class="lede">Every year, travellers lose food — and sometimes hundreds in fines — over a packet of dates, a jar of honey or a homemade pickle they did not know was banned. Check before you pack: 30 foods, 15 destinations, three plain answers.</p>
+  <p class="lede">Every year, travellers lose food — and sometimes hundreds in fines — over a packet of dates, a jar of honey or a homemade pickle they did not know was banned. Check before you pack: 34 foods, 16 destinations, three plain answers — every verdict linked to the official page it came from.</p>
 </section>
 {TOOL_HTML}
+{FAQ_HTML}
 <section>
   <h2>The one rule that never changes</h2>
   <p><strong>Declaring is never the offence. Hiding is.</strong> In Australia, New Zealand, the United States and Canada, ticking “yes” on the arrival form costs you an inspection and, at worst, the item. Ticking “no” and being caught is what brings the fine — A$728 to A$7,280 in Australia, NZ$400 on the spot in New Zealand, up to CAD 1,300 in Canada. When you are unsure, declare. <a href="/declare-it/">The fines, country by country →</a></p>
@@ -105,10 +134,13 @@ PAGES["index.html"] = page(
     <div class="card"><h3>European Union</h3><p>Meat and dairy from outside the EU are banned in personal luggage, however packaged. <a href="/eu-personal-imports/">EU rules →</a></p></div>
     <div class="card"><h3>United States</h3><p>Declare all food on the customs form; fresh meat is refused from disease-listed countries. <a href="/us-food-declaration/">US rules →</a></p></div>
     <div class="card"><h3>Baby food</h3><p>The one category every border treats gently — formula and baby food rules. <a href="/baby-food-and-formula/">Baby food →</a></p></div>
+    <div class="card"><h3>Japan</h3><p>No meat without a Japan-issued inspection certificate — and no most fresh fruit or vegetables either. <a href="/japan-food-rules/">Japan rules →</a></p></div>
+    <div class="card"><h3>Singapore</h3><p>A limits system, not a ban: meat up to 5 kg, but only from SFA-approved countries. <a href="/singapore-food-rules/">Singapore rules →</a></p></div>
+    <div class="card"><h3>India</h3><p>The arrival declaration asks about meat, dairy and seeds/plants by name — declare them. <a href="/india-food-rules/">India rules →</a></p></div>
   </div>
   <h2>Packed by South Asian travellers most</h2>
   <p>Dates, desi ghee, whole spices, homemade achar, mithai, dried fish — each has a different answer in each country, and mithai follows the dairy rule, not the snack rule. <a href="/spices-pickles-homemade/">The South Asian packing list →</a> · <a href="/seeds-plants-honey/">Seeds, plants and honey →</a></p>
-</section>""", TOOL_LD)
+</section>""", TOOL_LD + FAQ_LD)
 
 PAGES["australia-food-rules/index.html"] = page(
     "Australia Food Rules — What You Must Declare (and What Is Refused)",
@@ -212,11 +244,11 @@ PAGES["eu-personal-imports/index.html"] = page(
 <ul>
 <li>All meat — fresh, cooked, cured, dried, canned.</li>
 <li>All dairy — cheese, butter, ghee, yoghurt.</li>
-<li>Honey and eggs — products of animal origin under the same regulation (a few nearby territories are exempt; the general rule is no).</li>
 <li>Milk-based sweets, and homemade food containing any of the above.</li>
 </ul>
 <h2>Allowed</h2>
 <ul>
+<li><strong>Other animal products — honey, eggs and similar</strong> — up to 2 kg per person under Regulation 2019/2122 (the European Commission's personal-imports page lists honey expressly). Corrected 5 December 2026: an earlier version of this page grouped honey and eggs with the ban; the Commission's rule is a 2 kg allowance, not a ban.</li>
 <li><strong>Fish and fishery products</strong> — up to 20 kg per person.</li>
 <li><strong>Infant milk and medical foods</strong> — within a 2 kg personal exemption.</li>
 <li>Fruit and vegetables for personal consumption (some items and origins need plant-health certificates — declare if asked), dried fruit, nuts, spices, grains, chocolate, biscuits, tea and coffee.</li>
@@ -241,7 +273,10 @@ PAGES["declare-it/index.html"] = page(
 <tr><td>Canada</td><td>Monetary penalty up to CAD 1,300; food must be declared by law</td></tr>
 <tr><td>United States</td><td>Civil penalties — CBP publishes up to US$1,000 for a first offence — plus seizure</td></tr>
 <tr><td>United Kingdom</td><td>Seizure and destruction; serious cases in England fined up to £5,000</td></tr>
-<tr><td>EU / Japan / China / Korea</td><td>Prohibited items confiscated and destroyed; Japan’s animal-quarantine law adds fines or imprisonment for illegal meat imports</td></tr>
+<tr><td>EU / China / Korea</td><td>Prohibited items confiscated and destroyed; fines under local law for deliberate smuggling</td></tr>
+<tr><td>Japan</td><td>Illegal import of animal products or plants: imprisonment for up to 3 years or a fine of up to 3 million yen (up to 50 million yen for businesses) — MAFF Animal Quarantine Service / Plant Protection Station</td></tr>
+<tr><td>Singapore</td><td>Food from unapproved sources or over the SFA limits (meat 5 kg, fish 5 kg, 30 shell eggs) is seized; no single traveller fine figure is published by SFA — seized / fines under local law</td></tr>
+<tr><td>India</td><td>Restricted goods (plants and their produce; meat and dairy are named on the arrival declaration) can be seized and penalised under the Customs Act — no single food fine figure is published for travellers</td></tr>
 </table>
 <h2>How the inspection actually goes</h2>
 <ol>
@@ -313,7 +348,7 @@ PAGES["seeds-plants-honey/index.html"] = page(
 <h2>Honey</h2>
 <ul>
 <li><strong>New Zealand: banned</strong> for travellers — bee-disease risk.</li>
-<li><strong>EU: banned</strong> from third countries under the animal-products rules (nearby-territory exemptions aside).</li>
+<li><strong>EU: allowed up to 2 kg</strong> per person from third countries under Regulation 2019/2122 — the European Commission lists honey among the “other animal products” with a 2 kg allowance (nearby-territory travellers get more).</li>
 <li><strong>Australia: declare</strong> — accepted from many origins, restricted from some; Western Australia adds its own rules.</li>
 <li><strong>USA: allowed</strong> for personal use. <strong>Japan: declare</strong> for animal-quarantine inspection.</li>
 </ul>
@@ -324,13 +359,82 @@ PAGES["seeds-plants-honey/index.html"] = page(
 <p><a href="/">Check your item in the checker →</a></p>
 </section>""")
 
+PAGES["japan-food-rules/index.html"] = page(
+    "Japan Food Rules — No Meat, No Most Fresh Fruit (MAFF Quarantine)",
+    "Japan's Animal Quarantine Service bans meat products without a Japan inspection certificate — jerky, ham, sausages included — and the Plant Protection Station bans most fresh fruit and vegetables. Penalty: up to 3 years or ¥3 million.",
+    "/japan-food-rules/", """
+<section class="hero"><h1>Japan: <span>meat and fresh produce stop at quarantine</span></h1>
+<p class="lede">Japan runs two quarantine gates — animal and plant — and both are strict. The rule travellers miss: a small amount, vacuum packing and a duty-free receipt change nothing.</p></section>
+<section>
+<h2>Prohibited in passenger baggage (MAFF)</h2>
+<ul>
+<li><strong>Meat and meat products</strong> — raw, cooked, cured, dried or frozen: jerky, ham, sausages, bacon, meat buns and dumplings with meat. The only legal route is an export inspection certificate issued for Japan by the exporting country's government, presented at the Animal Quarantine Counter.</li>
+<li><strong>Most fresh fruit and vegetables</strong> — plant-quarantine prohibited or certificate-only; MAFF's traveller notice says plainly: do not bring meat products, vegetables or fruits into Japan.</li>
+<li><strong>Eggs from cloven-hoofed / poultry sources</strong> under animal quarantine, and homemade food containing any of the above.</li>
+<li>In-flight meal leftovers — MAFF asks travellers not to carry them off the aircraft.</li>
+</ul>
+<h2>Generally not a quarantine problem</h2>
+<p>Factory-made processed foods with no meat and no fresh produce — biscuits, chocolate, packaged snacks, tea and coffee — are the low-risk pile. If you are carrying anything animal or plant, MAFF's instruction is to go to the Animal Quarantine Counter or Plant Protection Counter in the baggage area <em>before</em> customs.</p>
+<h2>The penalty</h2>
+<p>Illegally importing animal products or plants can bring <strong>imprisonment for up to 3 years or a fine of up to 3 million yen</strong> (up to 50 million yen for businesses), and travellers have been denied entry over illegal animal products. Official source: Japan MAFF Animal Quarantine Service, <a href="https://www.maff.go.jp/aqs/english/product/import.html">Bringing animal products into Japan</a>. Rules checked 5 December 2026.</p>
+<p><a href="/">Check your item in the checker →</a></p>
+</section>""")
+
+PAGES["singapore-food-rules/index.html"] = page(
+    "Singapore Food Rules — SFA Limits: 5 kg Meat, Approved Countries Only",
+    "Singapore allows travellers food for private consumption within SFA limits: meat up to 5 kg from approved countries only, fish and seafood up to 5 kg, up to 30 shell eggs from approved sources. The full limit table, checked 5 December 2026.",
+    "/singapore-food-rules/", """
+<section class="hero"><h1>Singapore: <span>a limits system, not a ban</span></h1>
+<p class="lede">Singapore is the opposite of Japan: most food can come in for your own consumption — but every category has a quantity limit, and meat has an approved-country list that decides everything.</p></section>
+<section>
+<h2>The SFA limits (per traveller, private consumption)</h2>
+<table>
+<tr><th>Category</th><th>Limit &amp; condition</th></tr>
+<tr><td>Meat &amp; meat products (all forms containing meat)</td><td>Up to <strong>5 kg</strong>, only from an SFA-approved country for that meat type — the beef, pork, mutton and poultry lists differ, and most South Asian countries are not on them</td></tr>
+<tr><td>Fish &amp; seafood products (incl. dried fish, canned tuna)</td><td>Up to <strong>5 kg</strong> from all countries; within that, frozen cooked crabmeat and prawn meat together max <strong>2 kg</strong>; live/frozen oysters only from approved sources</td></tr>
+<tr><td>Shell eggs (chicken)</td><td>Up to <strong>30 eggs</strong>, approved sources only</td></tr>
+<tr><td>Processed food (not meat, fish, eggs or fresh produce — biscuits, jam, nuts, milk products)</td><td>Allowed from all countries within SFA's processed-food rules</td></tr>
+<tr><td>Cleaned dried bird's nest</td><td>Up to <strong>1 kg</strong>, all countries</td></tr>
+</table>
+<h2>What this means in practice</h2>
+<ul>
+<li>A cooked meat dish from a non-approved country fails the meat rule however it is packaged — that is why the checker answers “do not bring it” for meat into Singapore: the general traveller case is an unapproved origin.</li>
+<li>Dried fish, spices, dates, chocolate and packaged snacks are the easy pile — inside the fish and processed-food limits above.</li>
+<li>Over the limit is not a bigger allowance — it is a commercial import, and needs the import route, not a suitcase.</li>
+</ul>
+<p>Official source: Singapore Food Agency, <a href="https://www.sfa.gov.sg/bringing-food-for-private-consumption-from-overseas/list-of-food---food-products-allowed">List of food &amp; food products allowed</a>. SFA notes the Food Safety and Security Act will phase in more flexibility; the limits above are the ones in force. Rules checked 5 December 2026.</p>
+<p><a href="/">Check your item in the checker →</a></p>
+</section>""")
+
+PAGES["india-food-rules/index.html"] = page(
+    "India Food Rules — What the Customs Declaration Actually Asks",
+    "India's arrival declaration names meat and dairy products and seeds, plants and fruits directly, and CBIC's traveller guide lists plants and their produce as restricted goods. What to declare, what is restricted, what packaged food passes.",
+    "/india-food-rules/", """
+<section class="hero"><h1>India: <span>the form names food twice</span></h1>
+<p class="lede">India is not a declare-everything biosecurity state like Australia — but its customs declaration asks two food questions by name, and plant material sits on the restricted-goods list. Answer both honestly.</p></section>
+<section>
+<h2>What the declaration asks</h2>
+<p>India's Customs Baggage Declaration asks arriving passengers directly whether they are bringing <strong>meat and meat products / dairy products / fish / poultry products</strong>, and separately <strong>seeds / plants / fruits / flowers / other planting material</strong>. Carrying either group means a “yes” and a conversation at the red channel — not an automatic seizure.</p>
+<h2>Restricted</h2>
+<ul>
+<li><strong>Plants and their produce — fruits and seeds included</strong> — are listed as restricted goods in CBIC's Guide for Travellers: they can require phytosanitary certification and permits a personal traveller normally does not hold, so fresh produce and planting seeds are the items most likely to be held.</li>
+<li>Live birds and animals (including pets) are restricted and follow the separate pet route.</li>
+<li>Commercial quantities of anything stop being baggage and become a cargo import.</li>
+</ul>
+<h2>Generally accepted</h2>
+<p>Commercially packaged, factory-sealed processed food in personal quantities — chocolate, biscuits and packaged snacks, tea and coffee — is treated as ordinary baggage. Keep the packaging; an unlabelled homemade item is the one an officer cannot verify.</p>
+<h2>The honest limit of this page</h2>
+<p>CBIC publishes no single traveller fine figure for food, so this site prints none: restricted or undeclared goods can be seized and penalised under the Customs Act — seized / fines under local law. Rules checked 5 December 2026 from CBIC's Guide for Travellers and the baggage declaration.</p>
+<p><a href="/">Check your item in the checker →</a></p>
+</section>""")
+
 PAGES["about/index.html"] = page(
     "About CanIPackIt — How the Verdicts Are Decided",
-    "CanIPackIt turns official biosecurity rules — Australia's DAFF, MPI, CBP/APHIS, GOV.UK, EU regulations — into pack / declare / don't-bring answers for 30 foods and 15 destinations.",
+    "CanIPackIt turns official biosecurity rules — Australia's DAFF, MPI, CBP/APHIS, GOV.UK, EU regulations, Japan MAFF, Singapore SFA, India CBIC — into pack / declare / don't-bring answers for 34 foods and 16 destinations, each verdict linked to its official source.",
     "/about/", f"""
 <section class="hero"><h1>About <span>CanIPackIt</span></h1></section>
 <section>
-<p>CanIPackIt exists because the rules that decide whether your food survives the border are scattered across biosecurity agencies in a dozen countries, written for inspectors, not travellers. We read the official sources — Australia’s Department of Agriculture, New Zealand’s MPI, US CBP and APHIS, GOV.UK, EU Regulation 2019/2122, Japan’s MAFF, Singapore’s SFA, Canada’s CFIA, China’s customs lists — and turn them into three plain answers.</p>
+<p>CanIPackIt exists because the rules that decide whether your food survives the border are scattered across biosecurity agencies in a dozen countries, written for inspectors, not travellers. We read the official sources — Australia’s Department of Agriculture, New Zealand’s MPI, US CBP and APHIS, GOV.UK, EU Regulation 2019/2122, Japan’s MAFF, Singapore’s SFA, Canada’s CFIA and CBSA, China’s customs lists, India’s CBIC traveller guide — and turn them into three plain answers. Every checker result now names — and, where the agency's page was verified, links — the official source the verdict came from.</p>
 <h2>How a verdict is made</h2>
 <p>Each food belongs to a category (meat, dairy, produce, seeds…) and each destination’s official rules are applied to that category. Where a country declares everything (Australia, New Zealand, the US, Canada), the floor verdict is “declare”. Where a ban exists (UK/EU meat and dairy, NZ honey, Japan and China meat), the verdict is “do not bring it”, however the item is packaged.</p>
 <h2>The limits, honestly</h2>
