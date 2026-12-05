@@ -48,12 +48,32 @@ def head(title, desc, path, ld_extra=""):
 """
 
 
+SISTERS = [
+    ("Arrival Atlas", "A", "#0066FF", "https://arrival-atlas.pages.dev", "Digital arrival forms for every country, with your personal filing window"),
+    ("ETA Atlas", "E", "#FFD500", "https://eta-atlas.pages.dev", "Every electronic travel authorisation (ETIAS, ETA, ESTA) checked for your trip"),
+    ("Travel Rules Wire", "T", "#00695C", "https://travel-rules-wire.pages.dev", "Travel rule changes, logged and dated as they happen"),
+]
+
+
+def sisters():
+    cards = "".join(
+        f'<a class="sister-card" style="--sc:{c}" href="{u}">'
+        f'<span class="sister-mark">{m}</span><span class="sister-body"><strong>{n}</strong>'
+        f'<span>{d}</span></span><span class="sister-go">Open →</span></a>'
+        for n, m, c, u, d in SISTERS)
+    return f"""<section class="sisters wrap">
+  <h2>Related sites</h2>
+  <div class="sister-grid">{cards}</div>
+</section>
+"""
+
+
 def foot():
     return f"""</main>
+{sisters()}
 <footer class="site-foot">
   <p><strong>CanIPackIt</strong> — pack with your eyes open. Rules checked {CHECKED}.</p>
   <p class="small">{DISCLAIMER}</p>
-  <p class="small">Plan the rest of the trip: <a href="https://arrival-atlas.pages.dev">Arrival Atlas</a> (arrival forms) · <a href="https://travel-rules-wire.pages.dev">Travel Rules Wire</a> (rule-change news) · <a href="https://webmintpk.pages.dev">WebMint</a> (all our tools)</p>
   <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
 </footer>
 </body>
