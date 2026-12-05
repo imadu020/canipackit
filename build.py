@@ -47,6 +47,7 @@ def head(title, desc, path, ld_extra=""):
   <nav>{''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)}</nav>
 </header>
 <main>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
 """
 
 
@@ -150,13 +151,15 @@ def directory():
             f'  <div class="fleet-grid">{groups}</div>\n'
             '</section>\n')
 def foot():
-    return f"""</main>
+    return f"""<div class="ad-slot" data-slot="page-bottom"></div>
+</main>
 {sisters()}
 <footer class="site-foot">
   <p><strong>CanIPackIt</strong> — pack with your eyes open. Rules checked {CHECKED}.</p>
   <p class="small">{DISCLAIMER}</p>
-  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/0110bf495a2c189b9300d76be3d8816a" target="_blank" rel="sponsored noopener">Sponsored</a></p>
 </footer>
+<script src="/assets/js/ads.js" defer></script>
 </body>
 </html>
 """
@@ -549,7 +552,7 @@ PAGES["privacy/index.html"] = page(
     "/privacy/", """
 <section class="hero"><h1>Privacy</h1></section>
 <section>
-<p>The checker runs entirely in your browser: the food and destination you pick never leave your device, and there is no account to create and nothing to upload. We do not collect, sell or share personal information. If advertising is added later, this page will be updated first with what it does and how to opt out.</p>
+<p>The checker runs entirely in your browser: the food and destination you pick never leave your device, and there is no account to create and nothing to upload. We do not collect, sell or share personal information. This site shows ads served by Adsterra; ad partners may use cookies to show and measure ads.</p>
 </section>""")
 
 PAGES["404.html"] = head("Page not found — CanIPackIt", "That page is not here.", "/404.html") + """
