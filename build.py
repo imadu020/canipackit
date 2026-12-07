@@ -47,6 +47,9 @@ gtag('config', 'G-WSRVNBKVH6');
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="application/ld+json">{ld}</script>
 {ld_extra}
@@ -75,6 +78,7 @@ def sisters():
         f'<span>{d}</span></span><span class="sister-go">Open →</span></a>'
         for n, m, c, u, d in SISTERS)
     return f"""<section class="sisters wrap">
+  <p class="eyebrow">More from the fleet</p>
   <h2>Related sites</h2>
   <div class="sister-grid">{cards}</div>
 </section>
@@ -157,6 +161,7 @@ def directory():
             for n, u, l in entries)
         groups += f'<div class="fleet-group"><h3>{esc(gname)}</h3><ul>{links}</ul></div>'
     return ('<section class="fleet-dir" id="all-our-websites">\n'
+            '  <p class="eyebrow">The WebMint fleet</p>\n'
             '  <h2>All our websites</h2>\n'
             '  <p class="small">Every free tool and guide in the WebMint fleet — one family, no sign-ups.</p>\n'
             f'  <div class="fleet-grid">{groups}</div>\n'
@@ -188,6 +193,9 @@ def breadcrumb_ld(title, path):
 def page(title, desc, path, body, ld_extra=""):
     if path != "/":
         ld_extra = ld_extra + breadcrumb_ld(title, path)
+        # Kit §7: compact tinted band header with the shared eyebrow component.
+        body = body.replace('<section class="hero"><h1>',
+                            '<section class="hero"><p class="eyebrow">CanIPackIt guide</p><h1>', 1)
     return head(title, desc, path, ld_extra) + body + (directory() if path == "/" else "") + foot()
 
 
@@ -195,7 +203,8 @@ TOOL_LD = ('<script type="application/ld+json">{"@context":"https://schema.org",
            '"name":"CanIPackIt food checker","applicationCategory":"TravelApplication","operatingSystem":"Any",'
            '"offers":{"@type":"Offer","price":"0"},"url":"' + BASE + '/"}</script>')
 
-TOOL_HTML = """<section class="tool" id="checker">
+CHECKER_HTML = """<section class="tool" id="checker">
+  <p class="eyebrow">01 · Check it</p>
   <h2>The checker</h2>
   <p>Pick the food and the destination. Three answers are possible: pack it, declare it, or do not bring it.</p>
   <div class="tool-grid">
@@ -210,8 +219,10 @@ TOOL_HTML = """<section class="tool" id="checker">
   <p><button type="button" class="btn" id="cp-add">＋ Add this item to my packing list</button></p>
   <p class="small"><strong>Two different gates, two different rules.</strong> This checker answers the <em>customs / biosecurity</em> question at arrival. The <em>airport security</em> question on the way out is separate: liquid and gel foods — honey, jam, yoghurt, sauces, pickle in oil — over 100 ml are restricted in cabin bags on most routes whatever the destination's customs verdict, so wet foods belong in checked baggage. A duty-free shop purchase changes neither answer: Japan's quarantine service states plainly that meat bought at an airport shop is still prohibited without an inspection certificate.</p>
 </section>
-<script src="/assets/js/tool.js"></script>
-<section class="tool" id="packing-list">
+<script src="/assets/js/tool.js"></script>"""
+
+PACKLIST_HTML = """<section class="tool" id="packing-list">
+  <p class="eyebrow">02 · Build your list</p>
   <h2>My packing list<span id="pack-count"></span></h2>
   <p>Building a suitcase? Add each food you check and this list keeps the checker's real verdict attached to it — grouped so the prohibited items cannot be missed. Print it and pack against it.</p>
   <div id="pack-list" aria-live="polite"></div>
@@ -235,7 +246,8 @@ FAQ_LD = ('<script type="application/ld+json">{"@context":"https://schema.org","
           ']}</script>')
 
 FAQ_HTML = """
-<section>
+<section class="sec band-tint bleed"><div class="band-in">
+  <p class="eyebrow">Common questions</p>
   <h2>Questions travellers ask most</h2>
   <h3>Can I bring honey into the EU?</h3>
   <p>Yes — up to <strong>2 kg per person</strong>. The European Commission lists honey among the “other animal products” allowed up to 2 kg under Regulation 2019/2122; meat and dairy from outside the EU stay banned. New Zealand is the opposite case: it refuses traveller-carried honey outright.</p>
@@ -249,26 +261,53 @@ FAQ_HTML = """
   <p>Pet food is an animal product in biosecurity law, not a souvenir. Great Britain and the EU allow it from outside their area only where a pet needs it for medical reasons — up to 2 kg, branded and unopened. Australia, New Zealand, the US and Canada require it declared; Japan, China and South Korea treat meat-based pet food under their meat bans. It is in the checker above — try it.</p>
   <h3>How much food can I bring into Canada?</h3>
   <p>Declare all of it. CFIA personal-use limits are commonly <strong>20 kg per food category</strong> per person, with exceptions such as 5 dozen eggs — go over the limit and the excess is treated as a commercial import, not a traveller's snack.</p>
-</section>"""
+</div></section>"""
 
 PAGES["index.html"] = page(
     "CanIPackIt — Can I Pack This Food? Checker for 16 Destinations",
     "Free checker: 34 common foods — dates, honey, spices, homemade pickle, meat, cheese, pet food — against the biosecurity rules of 16 destinations: 544 combinations, each verdict linked to its official source. Pack it, declare it, or leave it.",
     "/", f"""
-<section class="hero">
+<section class="hero-home bleed on-deep">
+  <div class="band-in">
+  <p class="eyebrow">Free food &amp; biosecurity checker</p>
   <h1>Know before you pack: <span>will the border take your food?</span></h1>
-  <p class="lede">Get the answer in seconds — <strong>free, no sign-up</strong>. Every year, travellers lose food — and sometimes hundreds in fines — over a packet of dates, a jar of honey or a homemade pickle they did not know was banned. Check before you pack: 34 foods × 16 destinations = <strong>544 combinations</strong>, three plain answers — pack it, declare it, or do not bring it — every verdict linked to the official page it came from. Then build your trip packing list below and print it. Always confirm with the official customs source before you travel: the officer at the border decides.</p>
+  <p class="lede">Get the answer in seconds — <strong>free, no sign-up</strong>. Every year, travellers lose food — and sometimes hundreds in fines — over a packet of dates, a jar of honey or a homemade pickle they did not know was banned. Check before you pack: 34 foods × 16 destinations = <strong>544 combinations</strong>, three plain answers — pack it, declare it, or do not bring it — every verdict linked to the official page it came from.</p>
+  {CHECKER_HTML}
+  <div class="panel-pack">
+    <div class="panel-pack-head"><strong>A real packing list</strong><span class="panel-dest">Flying to: United Kingdom</span></div>
+    <ul>
+      <li><span class="panel-item">Cheese</span><span class="pack-chip chip-banned">Do not bring it</span></li>
+      <li><span class="panel-item">Honey</span><span class="pack-chip chip-declare">Declare it</span></li>
+      <li><span class="panel-item">Fresh fruit</span><span class="pack-chip chip-declare">Declare it</span></li>
+      <li><span class="panel-item">Dates</span><span class="pack-chip chip-allowed">Allowed</span></li>
+      <li><span class="panel-item">Whole spices (with seeds)</span><span class="pack-chip chip-allowed">Allowed</span></li>
+    </ul>
+    <p class="panel-note">These are the checker's real verdicts for the United Kingdom, banned first — exactly how <a href="#packing-list">your own packing list</a> will be grouped. Always confirm with the official customs source before you travel: the officer at the border decides.</p>
+  </div>
+  </div>
 </section>
-{TOOL_HTML}
-<section>
+<section class="proof">
+  <div class="stats">
+    <div class="stat"><b>34</b><span>foods in the checker</span></div>
+    <div class="stat"><b>16</b><span>destinations covered</span></div>
+    <div class="stat"><b>544</b><span>food × destination verdicts</span></div>
+    <div class="stat"><b>3</b><span>plain answers: pack, declare, or don't bring</span></div>
+  </div>
+  <p class="proof-src">Every verdict is summarised from the destination's official biosecurity source — Australia's DAFF, New Zealand's MPI, US CBP/APHIS, GOV.UK, the European Commission, Japan's MAFF, Singapore's SFA, Canada's CFIA — and linked on the result.</p>
+</section>
+{PACKLIST_HTML}
+<section class="sec">
+  <p class="eyebrow">The full board</p>
   <h2>Browse it all instead</h2>
   <p>Prefer to scan the whole board at once? The <a href="/matrix/">full matrix</a> shows every food against every destination in one filterable grid — filter by food, by destination or by verdict, then tap any combination to open it pre-filled in the checker above.</p>
 </section>
 <div class="ad-slot" data-slot="in-content"></div>
 {FAQ_HTML}
-<section>
+<section class="sec">
+  <p class="eyebrow">The golden rule</p>
   <h2>The one rule that never changes</h2>
   <p><strong>Declaring is never the offence. Hiding is.</strong> In Australia, New Zealand, the United States and Canada, ticking “yes” on the arrival form costs you an inspection and, at worst, the item. Ticking “no” and being caught is what brings the fine — A$728 to A$7,280 in Australia, NZ$400 on the spot in New Zealand, up to CAD 1,300 in Canada. When you are unsure, declare. <a href="/declare-it/">The fines, country by country →</a></p>
+  <p class="eyebrow">Destination guides</p>
   <h2>The strictest borders</h2>
   <div class="cards">
     <div class="card"><h3>Australia</h3><p>Every food item must be declared; fresh produce, most meat and homemade food are refused. <a href="/australia-food-rules/">Australia rules →</a></p></div>
@@ -281,8 +320,18 @@ PAGES["index.html"] = page(
     <div class="card"><h3>Singapore</h3><p>A limits system, not a ban: meat up to 5 kg, but only from SFA-approved countries. <a href="/singapore-food-rules/">Singapore rules →</a></p></div>
     <div class="card"><h3>India</h3><p>The arrival declaration asks about meat, dairy and seeds/plants by name — declare them. <a href="/india-food-rules/">India rules →</a></p></div>
   </div>
+  <p class="eyebrow">From home</p>
   <h2>Packed by South Asian travellers most</h2>
   <p>Dates, desi ghee, whole spices, homemade achar, mithai, dried fish — each has a different answer in each country, and mithai follows the dairy rule, not the snack rule. <a href="/spices-pickles-homemade/">The South Asian packing list →</a> · <a href="/seeds-plants-honey/">Seeds, plants and honey →</a></p>
+</section>
+<section class="closing-band bleed sec on-deep">
+  <div class="band-in">
+  <p class="eyebrow">Before you fly</p>
+  <h2>Know before you pack — will the border take your food?</h2>
+  <p>Check the food, check the destination, and pack with the answer in hand: pack it, declare it, or do not bring it.</p>
+  <p><a class="btn btn-white" href="#checker">Check a food now</a></p>
+  <p class="closing-fine">CanIPackIt gives general guidance from official biosecurity sources. It is not legal advice, and the officer at the border makes the final decision on every item.</p>
+  </div>
 </section>""", TOOL_LD + FAQ_LD)
 
 PAGES["australia-food-rules/index.html"] = page(
