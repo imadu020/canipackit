@@ -51,9 +51,60 @@
     entries.forEach(function (e) {
       var r = verdictFor(e.item, e.dest);
       if (!r || !groups[r.verdict]) return;
-      groups[r.verdict].push({ itemId: e.item, destId: e.dest, item: r.item, dest: r.dest, verdict: r.verdict });
+      groups[r.verdict].push({ itemId: e.item, destId: e.dest, item: r.item, dest: r.dest, verdict: r.verdict,
+                                why: r.why || "", fine: r.fine || "",
+                                alternative: r.alternative || r.disposal || r.altNote || "" });
     });
     return groups;
+  }
+
+  /* Combined trip risk summary for a whole list, computed live from
+     the checker's own verdicts (never stored): total items, how many
+     are fine (allowed), how many are restricted (declare — each with
+     the checker's published note for that pair) and how many are
+     do-not-pack (banned). A per-destination breakdown is included so
+     a list spanning several destinations still reads as one summary
+     per destination. Entries that no longer resolve are dropped. */
+  function summarizeEntries(entries, verdictFor) {
+    var groups = groupEntries(entries, verdictFor);
+    var restricted = groups.declare.map(function (r) {
+      return { itemId: r.itemId, destId: r.destId, item: r.item, dest: r.dest, why: r.why, fine: r.fine };
+    });
+    var byDest = {};
+    ["allowed", "declare", "banned"].forEach(function (v) {
+      groups[v].forEach(function (r) {
+        if (!byDest[r.dest]) byDest[r.dest] = { dest: r.dest, total: 0, allowed: 0, declare: 0, banned: 0 };
+        byDest[r.dest].total++; byDest[r.dest][v]++;
+      });
+    });
+    return { total: groups.allowed.length + groups.declare.length + groups.banned.length,
+             allowed: groups.allowed.length, declare: groups.declare.length, banned: groups.banned.length,
+             restricted: restricted,
+             byDest: Object.keys(byDest).sort().map(function (k) { return byDest[k]; }) };
+  }
+
+  function renderSummaryHTML(entries, verdictFor) {
+    var s = summarizeEntries(entries, verdictFor);
+    if (!s.total) return "";
+    var html = '<div class="pack-summary"><h3>Trip risk summary</h3>' +
+      "<p><strong>" + s.total + (s.total === 1 ? " item" : " items") + ":</strong> " +
+      s.allowed + " fine · " + s.declare + " restricted · " + s.banned + " do-not-pack</p>";
+    if (s.byDest.length > 1) {
+      html += '<ul class="pack-summary-dests">';
+      s.byDest.forEach(function (d) {
+        html += "<li><strong>" + esc(d.dest) + ":</strong> " + d.total + (d.total === 1 ? " item" : " items") +
+          " — " + d.allowed + " fine · " + d.declare + " restricted · " + d.banned + " do-not-pack</li>";
+      });
+      html += "</ul>";
+    }
+    if (s.restricted.length) {
+      html += '<p class="small"><strong>Restricted — the published conditions:</strong></p><ul class="pack-summary-conds">';
+      s.restricted.forEach(function (r) {
+        html += "<li><strong>" + esc(r.item) + "</strong> → " + esc(r.dest) + (r.why ? " — " + esc(r.why) : "") + "</li>";
+      });
+      html += "</ul>";
+    }
+    return html + "</div>";
   }
 
   function esc(s) {
@@ -67,7 +118,7 @@
       return '<p class="pack-empty">Your list is empty. Check an item above, then tap <strong>＋ Add to my packing list</strong> — the verdict travels with the item.</p>';
     }
     var groups = groupEntries(entries, verdictFor);
-    var html = "";
+    var html = renderSummaryHTML(entries, verdictFor);
     GROUPS.forEach(function (g) {
       var rows = groups[g.verdict];
       if (!rows.length) return;
@@ -75,6 +126,7 @@
       rows.forEach(function (r) {
         html += '<li><span class="pack-chip chip-' + r.verdict + '">' + CHIP[r.verdict] + "</span> " +
           "<strong>" + esc(r.item) + "</strong> → " + esc(r.dest) +
+          (r.alternative ? ' <span class="pack-alt"><strong>What to do instead:</strong> ' + esc(r.alternative) + "</span>" : "") +
           ' <button type="button" class="pack-remove" data-item="' + esc(r.itemId) + '" data-dest="' + esc(r.destId) + '" aria-label="Remove ' + esc(r.item) + ' for ' + esc(r.dest) + '">Remove</button></li>';
       });
       html += "</ul></div>";
@@ -84,6 +136,7 @@
 
   var api = { KEY: KEY, GROUPS: GROUPS, loadEntries: loadEntries, saveEntries: saveEntries,
               addEntry: addEntry, removeEntry: removeEntry, groupEntries: groupEntries,
+              summarizeEntries: summarizeEntries, renderSummaryHTML: renderSummaryHTML,
               renderListHTML: renderListHTML };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 

@@ -11,7 +11,7 @@ CHECKED = "5 December 2026"
 DISCLAIMER = ("CanIPackIt gives general guidance from official biosecurity sources. "
               "It is not legal advice, and the officer at the border makes the final decision on every item.")
 
-NAV = [("Checker", "/"), ("Australia", "/australia-food-rules/"), ("UK ban", "/uk-meat-dairy-ban/"),
+NAV = [("Checker", "/"), ("Full matrix", "/matrix/"), ("Australia", "/australia-food-rules/"), ("UK ban", "/uk-meat-dairy-ban/"),
        ("USA", "/us-food-declaration/"), ("Japan", "/japan-food-rules/"), ("Singapore", "/singapore-food-rules/"),
        ("Declare it", "/declare-it/"), ("About", "/about/")]
 
@@ -260,6 +260,10 @@ PAGES["index.html"] = page(
   <p class="lede">Get the answer in seconds — <strong>free, no sign-up</strong>. Every year, travellers lose food — and sometimes hundreds in fines — over a packet of dates, a jar of honey or a homemade pickle they did not know was banned. Check before you pack: 34 foods × 16 destinations = <strong>544 combinations</strong>, three plain answers — pack it, declare it, or do not bring it — every verdict linked to the official page it came from. Then build your trip packing list below and print it. Always confirm with the official customs source before you travel: the officer at the border decides.</p>
 </section>
 {TOOL_HTML}
+<section>
+  <h2>Browse it all instead</h2>
+  <p>Prefer to scan the whole board at once? The <a href="/matrix/">full matrix</a> shows every food against every destination in one filterable grid — filter by food, by destination or by verdict, then tap any combination to open it pre-filled in the checker above.</p>
+</section>
 <div class="ad-slot" data-slot="in-content"></div>
 {FAQ_HTML}
 <section>
@@ -566,6 +570,32 @@ PAGES["india-food-rules/index.html"] = page(
 <p>CBIC publishes no single traveller fine figure for food, so this site prints none: restricted or undeclared goods can be seized and penalised under the Customs Act — seized / fines under local law. Rules checked 5 December 2026 from CBIC's Guide for Travellers and the baggage declaration.</p>
 <p><a href="/">Check your item in the checker →</a></p>
 </section>""")
+
+PAGES["matrix/index.html"] = page(
+    "Full Matrix — Every Food × Every Destination | CanIPackIt",
+    "Browse every food against every destination in one filterable grid: filter by food, by destination or by verdict, and open any combination pre-filled in the checker.",
+    "/matrix/", """
+<section class="hero"><h1>The full matrix: <span>every food, every destination</span></h1>
+<p class="lede">The whole checker on one page. Filter by food, by destination or by verdict — the counts below are worked out live from the checker's own data — then tap any combination to open it pre-filled in the checker, with its official source.</p></section>
+<section class="tool" id="matrix">
+  <h2>Filter the matrix</h2>
+  <div class="tool-grid">
+    <label>Food or item
+      <select id="mx-item"></select>
+    </label>
+    <label>Flying to
+      <select id="mx-dest"></select>
+    </label>
+    <label>Verdict
+      <select id="mx-verdict"></select>
+    </label>
+  </div>
+  <p id="mx-count" aria-live="polite"></p>
+  <div id="mx-grid" class="mx-grid"></div>
+  <p class="small">Verdicts are guidance from official biosecurity sources (checked 5 December 2026): the officer at the border decides, and rules for travellers from countries with active animal-disease outbreaks can be stricter than the general rule shown here.</p>
+</section>
+<script src="/assets/js/tool.js"></script>
+<script src="/assets/js/matrix.js"></script>""")
 
 PAGES["about/index.html"] = page(
     "About CanIPackIt — How the Verdicts Are Decided",

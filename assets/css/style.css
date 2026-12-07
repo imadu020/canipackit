@@ -121,6 +121,28 @@ input[type="date"],input[type="number"]{width:100%;padding:12px;border:1px solid
 .pack-remove{background:none;border:1px solid var(--line);border-radius:8px;padding:2px 10px;font-size:.82rem;cursor:pointer;color:var(--muted);margin-left:6px}
 .pack-remove:hover{border-color:#B3261E;color:#B3261E}
 
+/* Trip risk summary (inside the packing list) */
+.pack-summary{border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin:14px 0;background:var(--soft)}
+.pack-summary h3{margin:.1em 0 .3em;color:var(--accent-dark)}
+.pack-summary ul{margin:.3em 0;padding-left:1.2em}
+.pack-summary li{padding:3px 0}
+.pack-alt{display:block;font-size:.9rem;color:#33475c;margin-top:2px}
+
+/* Full matrix browse */
+.mx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:16px 0}
+.mx-cell{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--muted);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.mx-cell:hover{border-color:var(--accent)}
+.mx-allowed{border-left-color:#1B7A43}
+.mx-declare{border-left-color:#B26A00}
+.mx-banned{border-left-color:#B3261E}
+.mx-pair{font-size:.95rem}
+.mx-tag{display:inline-block;align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px;color:#fff}
+.tag-allowed{background:#1B7A43}
+.tag-declare{background:#B26A00}
+.tag-banned{background:#B3261E}
+.mx-alt{font-size:.85rem;color:#33475c}
+#mx-count{font-weight:700}
+
 /* Print: the packing list is the page */
 @media print{
   .site-head,.ad-slot,.hero,.tool#checker,section:not(#packing-list),.fleet-dir,.sisters,.site-foot,.pack-remove,#pack-print,#pack-clear{display:none !important}

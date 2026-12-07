@@ -136,8 +136,13 @@
     var dest = DESTS[destId];
     if (!item || !dest) return null;
     var v = dest.cats[item[2]] || dest.cats.base;
+    /* "What to do instead" is surfaced ONLY where the destination data
+       already carries an alternative/disposal note for this category
+       (dest.alt / dest.disposal maps). No destination data carries one
+       today, so this is empty for every pair — never invented here. */
+    var alt = (dest.alt && dest.alt[item[2]]) || (dest.disposal && dest.disposal[item[2]]) || "";
     return { item: item[1], dest: dest.name, verdict: v, cat: item[2],
-             why: CAT_WHY[item[2]], fine: dest.fine,
+             why: CAT_WHY[item[2]], fine: dest.fine, alternative: alt,
              srcName: dest.srcName || "", srcUrl: dest.srcUrl || "" };
   }
 
@@ -161,6 +166,7 @@
       : "Leave it out of the bag. If it is found — declared or not — it will be taken and destroyed, and in strict countries the fine follows.";
     out.innerHTML = '<div class="verdict ' + L[1] + '"><span class="v-tag">' + L[0] + '</span>' +
       "<h3>" + r.item + " → " + r.dest + "</h3><p>" + advice + "</p><p>" + r.why + "</p>" +
+      (r.alternative ? '<p class="alt-note"><strong>What to do instead:</strong> ' + r.alternative + "</p>" : "") +
       '<p class="small"><strong>If it goes wrong:</strong> ' + r.fine + "</p>" +
       (r.srcUrl
         ? '<p class="small"><strong>Official source:</strong> <a href="' + r.srcUrl + '" target="_blank" rel="noopener">' + r.srcName + "</a></p>"
@@ -177,6 +183,18 @@
     Object.keys(DESTS).forEach(function (k) {
       var o = document.createElement("option"); o.value = k; o.textContent = DESTS[k].name; sd.appendChild(o);
     });
+    /* Pre-fill from the URL (?item=…&dest=…), e.g. a full-matrix cell
+       link — only values that are real options are applied. */
+    try {
+      var q = new URLSearchParams(window.location.search);
+      function apply(sel, val) {
+        if (!val) return;
+        for (var i = 0; i < sel.children.length; i++) {
+          if (sel.children[i].value === val) { sel.value = val; return; }
+        }
+      }
+      apply(si, q.get("item")); apply(sd, q.get("dest"));
+    } catch (err) { /* no query string support: default selection stands */ }
     si.addEventListener("change", render); sd.addEventListener("change", render);
     render();
   });
