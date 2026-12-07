@@ -100,3 +100,31 @@ input[type="date"],input[type="number"]{width:100%;padding:12px;border:1px solid
 .ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#666);text-align:center;margin-bottom:6px}
 .ad-slot.filled .ad-label{display:block}
 @media (max-width:760px){.ad-slot.leader-slot{display:none}}
+
+/* My packing list */
+.btn-ghost{background:#fff;color:var(--accent);border:2px solid var(--accent);margin-left:8px}
+.btn-ghost:hover{background:var(--soft);color:var(--accent-dark)}
+.pack-empty{color:var(--muted)}
+.pack-group{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0;background:#fff}
+.pack-group h3{margin:.1em 0 .3em}
+.pack-group ul{list-style:none;margin:.4em 0;padding:0}
+.pack-group li{padding:7px 0;border-top:1px dashed var(--line)}
+.pack-group li:first-child{border-top:none}
+.pack-chip{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px;border-radius:999px;color:#fff;vertical-align:middle}
+.chip-allowed{background:#1B7A43}
+.chip-declare{background:#B26A00}
+.chip-banned{background:#B3261E}
+.pack-allowed{border-left:6px solid #1B7A43}
+.pack-declare{border-left:6px solid #B26A00;background:#fffdf4}
+.pack-banned{border:3px solid #B3261E;background:#fdeceb}
+.pack-banned h3{color:#B3261E;font-size:1.3rem;text-transform:uppercase;letter-spacing:.03em}
+.pack-remove{background:none;border:1px solid var(--line);border-radius:8px;padding:2px 10px;font-size:.82rem;cursor:pointer;color:var(--muted);margin-left:6px}
+.pack-remove:hover{border-color:#B3261E;color:#B3261E}
+
+/* Print: the packing list is the page */
+@media print{
+  .site-head,.ad-slot,.hero,.tool#checker,section:not(#packing-list),.fleet-dir,.sisters,.site-foot,.pack-remove,#pack-print,#pack-clear{display:none !important}
+  .tool#packing-list{border:none;background:#fff;padding:0;margin:0}
+  .pack-group,.pack-chip,.chip-banned,.chip-declare,.chip-allowed{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:12pt}
+}

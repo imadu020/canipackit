@@ -207,9 +207,21 @@ TOOL_HTML = """<section class="tool" id="checker">
     </label>
   </div>
   <div id="cp-result" aria-live="polite"></div>
+  <p><button type="button" class="btn" id="cp-add">＋ Add this item to my packing list</button></p>
   <p class="small"><strong>Two different gates, two different rules.</strong> This checker answers the <em>customs / biosecurity</em> question at arrival. The <em>airport security</em> question on the way out is separate: liquid and gel foods — honey, jam, yoghurt, sauces, pickle in oil — over 100 ml are restricted in cabin bags on most routes whatever the destination's customs verdict, so wet foods belong in checked baggage. A duty-free shop purchase changes neither answer: Japan's quarantine service states plainly that meat bought at an airport shop is still prohibited without an inspection certificate.</p>
 </section>
-<script src="/assets/js/tool.js"></script>"""
+<script src="/assets/js/tool.js"></script>
+<section class="tool" id="packing-list">
+  <h2>My packing list<span id="pack-count"></span></h2>
+  <p>Building a suitcase? Add each food you check and this list keeps the checker's real verdict attached to it — grouped so the prohibited items cannot be missed. Print it and pack against it.</p>
+  <div id="pack-list" aria-live="polite"></div>
+  <p>
+    <button type="button" class="btn" id="pack-print">Print my list</button>
+    <button type="button" class="btn btn-ghost" id="pack-clear">Clear list</button>
+  </p>
+  <p class="small"><strong>Saved on this device only.</strong> Your list is stored in this browser on this device — it is never uploaded, there is no account, and it disappears if you clear your browser data. Verdicts are guidance from official biosecurity sources (checked 5 December 2026): always confirm with the official customs source linked on each verdict before you travel, because the officer at the border makes the final decision.</p>
+</section>
+<script src="/assets/js/packlist.js"></script>"""
 
 PAGES = {}
 
@@ -241,13 +253,14 @@ FAQ_HTML = """
 
 PAGES["index.html"] = page(
     "CanIPackIt — Can I Pack This Food? Checker for 16 Destinations",
-    "Check 34 common foods — dates, honey, spices, homemade pickle, meat, cheese, pet food — against the biosecurity rules of 16 destinations, each verdict linked to its official source. Pack it, declare it, or leave it.",
+    "Free checker: 34 common foods — dates, honey, spices, homemade pickle, meat, cheese, pet food — against the biosecurity rules of 16 destinations: 544 combinations, each verdict linked to its official source. Pack it, declare it, or leave it.",
     "/", f"""
 <section class="hero">
-  <h1>Can you pack it — <span>or will the border take it?</span></h1>
-  <p class="lede">Every year, travellers lose food — and sometimes hundreds in fines — over a packet of dates, a jar of honey or a homemade pickle they did not know was banned. Check before you pack: 34 foods, 16 destinations, three plain answers — every verdict linked to the official page it came from.</p>
+  <h1>Know before you pack: <span>will the border take your food?</span></h1>
+  <p class="lede">Get the answer in seconds — <strong>free, no sign-up</strong>. Every year, travellers lose food — and sometimes hundreds in fines — over a packet of dates, a jar of honey or a homemade pickle they did not know was banned. Check before you pack: 34 foods × 16 destinations = <strong>544 combinations</strong>, three plain answers — pack it, declare it, or do not bring it — every verdict linked to the official page it came from. Then build your trip packing list below and print it. Always confirm with the official customs source before you travel: the officer at the border decides.</p>
 </section>
 {TOOL_HTML}
+<div class="ad-slot" data-slot="in-content"></div>
 {FAQ_HTML}
 <section>
   <h2>The one rule that never changes</h2>
@@ -574,7 +587,7 @@ PAGES["privacy/index.html"] = page(
     "/privacy/", """
 <section class="hero"><h1>Privacy</h1></section>
 <section>
-<p>The checker runs entirely in your browser: the food and destination you pick never leave your device, and there is no account to create and nothing to upload. We do not collect, sell or share personal information. This site shows ads served by Adsterra; ad partners may use cookies to show and measure ads.</p>
+<p>The checker runs entirely in your browser: the food and destination you pick never leave your device, and there is no account to create and nothing to upload. The packing list is stored only in your own browser's local storage on your device — it is never sent to us or anyone else, and clearing your browser data deletes it. We do not collect, sell or share personal information. This site shows ads served by Adsterra; ad partners may use cookies to show and measure ads.</p>
 </section>""")
 
 PAGES["404.html"] = head("Page not found — CanIPackIt", "That page is not here.", "/404.html", noindex=True) + """
@@ -598,7 +611,7 @@ def build():
                 for _pp in _picks)
             _block = f'<section><h2>Related pages</h2><ul class="notes">{_links}</ul></section>\n'
             html = html.replace('<div class="ad-slot" data-slot="page-bottom"></div>',
-                                _block + '<div class="ad-slot" data-slot="page-bottom"></div>', 1)
+                                '<div class="ad-slot" data-slot="in-content"></div>\n' + _block + '<div class="ad-slot" data-slot="page-bottom"></div>', 1)
         path = os.path.join(ROOT, rel)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:

@@ -143,6 +143,7 @@
 
   var api = { ITEMS: ITEMS, DESTS: DESTS, verdictFor: verdictFor };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+  if (typeof window !== "undefined") { window.CanIPackIt = api; }
 
   var LABELS = { allowed: ["Allowed", "v-allowed"], declare: ["Declare it", "v-declare"], banned: ["Do not bring it", "v-banned"] };
 

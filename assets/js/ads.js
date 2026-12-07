@@ -1,9 +1,14 @@
 /* CanIPackIt — ad loader. Adsterra wired 5 Dec 2026 (site 6255118).
-   page-top = 728x90 banner · page-bottom = 300x250 banner + Native banner
-   (below content). Empty slots remove themselves — nothing shows. */
+   page-top = 728x90 banner · in-content = 300x250 banner (same existing
+   unit, second placement: after the checker/results on the homepage and
+   at the end of the article on guide pages) · page-bottom = 300x250
+   banner + Native banner (below content). Banner/native formats only —
+   nothing that opens tabs or floats over content.
+   Empty slots remove themselves — nothing shows. */
 window.ADS_CONFIG = {
   slots: {
     "page-top": "<script>atOptions={'key':'715129d04d122d048368ab27ffa239b6','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/715129d04d122d048368ab27ffa239b6/invoke.js\"></script>",
+    "in-content": "<script>atOptions={'key':'715129d04d122d048368ab27ffa239b6','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/715129d04d122d048368ab27ffa239b6/invoke.js\"></script>",
     "page-bottom": "<script>atOptions={'key':'715129d04d122d048368ab27ffa239b6','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/715129d04d122d048368ab27ffa239b6/invoke.js\"></script><script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/715129d04d122d048368ab27ffa239b6/invoke.js\"></script><div id=\"container-715129d04d122d048368ab27ffa239b6\"></div>"
   }
 };
