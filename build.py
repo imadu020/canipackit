@@ -47,6 +47,13 @@ gtag('config', 'G-WSRVNBKVH6');
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#AD1457">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -56,7 +63,7 @@ gtag('config', 'G-WSRVNBKVH6');
 </head>
 <body>
 <header class="site-head">
-  <a class="brand" href="/">Can<span>IPackIt</span></a>
+  <a class="brand" href="/"><img class="brand-mark" src="/assets/logo.svg" alt="" width="30" height="30">Can<span>IPackIt</span></a>
   <nav>{''.join(f'<a href="{h}">{t}</a>' for t, h in NAV)}</nav>
 </header>
 <main>
