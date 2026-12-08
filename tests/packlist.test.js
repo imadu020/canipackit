@@ -27,7 +27,7 @@ const SAMPLES = [
   ["honey", "new-zealand", "banned"],     // NZ refuses traveller honey outright
   ["honey", "european-union", "allowed"], // EU: up to 2 kg
   ["cheese", "united-kingdom", "banned"], // UK dairy ban
-  ["chocolate", "united-states", "allowed"],
+  ["chocolate", "united-states", "declare"], // US: ALL food must be declared (was wrongly "allowed")
   ["raw-meat", "japan", "banned"],
   ["dates", "australia", "declare"],
   ["pet-food", "united-kingdom", "banned"],
@@ -99,7 +99,9 @@ ok("rendered list groups by verdict and makes prohibited unmistakable", () => {
   let e = [];
   e = pack.addEntry(e, "honey", "new-zealand");
   e = pack.addEntry(e, "dates", "australia");
-  e = pack.addEntry(e, "chocolate", "united-states");
+  // chocolate -> US is now "declare" (all food must be declared there),
+  // so the allowed-group example uses chocolate -> EU (still allowed).
+  e = pack.addEntry(e, "chocolate", "european-union");
   const html = pack.renderListHTML(e, checker.verdictFor);
   assert.ok(html.includes("pack-banned"), "banned group styling present");
   assert.ok(html.includes("⛔ DO NOT PACK — prohibited"), "banned group headline present");

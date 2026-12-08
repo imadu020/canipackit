@@ -13,6 +13,8 @@
   --sh-2:0 2px 4px rgba(87,9,44,.08), 0 24px 48px -16px rgba(87,9,44,.28);
   --r-s:10px; --r-m:14px; --r-l:20px; --r-pill:999px;
   --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px;
+  /* Single motion system: every transition/animation on the site uses this easing */
+  --ease:cubic-bezier(.22,.61,.21,1);
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:96px}
@@ -37,11 +39,11 @@ p{margin:.6em 0}
 /* Header */
 .site-head{position:sticky;top:0;background:#fff;box-shadow:var(--sh-1);z-index:20}
 .site-head{display:flex;align-items:center;gap:22px;padding:12px 24px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:9px}
+.brand{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:9px;min-height:44px}
 .brand-mark{display:block;border-radius:7px}
 .brand span{color:var(--brand)}
 .site-head nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-.site-head nav a{color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:var(--r-s);font-size:.98rem}
+.site-head nav a{color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:var(--r-s);font-size:.98rem;display:inline-flex;align-items:center;min-height:44px}
 .site-head nav a:hover{background:var(--tint-1)}
 
 /* Interior hero: compact tinted band (kit §7) */
@@ -86,7 +88,10 @@ p{margin:.6em 0}
 .result{margin-top:16px}
 
 /* Verdicts — colours are meaning, unchanged */
-.verdict{border:1px solid var(--line);border-left:6px solid var(--muted);border-radius:var(--r-m);box-shadow:var(--sh-1);padding:var(--s2) var(--s3);margin:var(--s2) 0;background:#fff}
+.verdict{border:1px solid var(--line);border-left:6px solid var(--muted);border-radius:var(--r-m);box-shadow:var(--sh-1);padding:var(--s2) var(--s3);margin:var(--s2) 0;background:#fff;animation:verdict-stamp 220ms var(--ease) both;transform-origin:center top}
+/* Stamp-in: tool.js re-renders #cp-result's .verdict node on every checker
+   change, so this animation replays per verdict. Transform + opacity only. */
+@keyframes verdict-stamp{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
 .verdict .v-tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:var(--r-pill);color:#fff;background:var(--muted)}
 .verdict h3{margin:10px 0 6px}
 .v-allowed{background:#E5F3E8}.v-declare{background:#FDF6E0}.v-banned{background:#FBE7E5}
@@ -105,7 +110,7 @@ table.data th{background:var(--tint-1)}
 ul.notes li{margin:.45em 0}
 
 /* Buttons (kit §6) */
-.btn{display:inline-block;background:var(--brand);color:#fff;border:none;border-radius:var(--r-m);box-shadow:var(--sh-1);padding:13px 26px;font-size:1rem;font-weight:650;cursor:pointer;text-decoration:none;transition:background .18s,transform .18s}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:none;border-radius:var(--r-m);box-shadow:var(--sh-1);padding:13px 26px;font-size:1rem;font-weight:650;cursor:pointer;text-decoration:none;transition:background .18s var(--ease),transform .18s var(--ease)}
 .btn:hover{background:var(--brand-deep);transform:translateY(-1px)}
 .btn-ghost{background:transparent;color:var(--brand-ink);border:1.5px solid var(--brand-ink);box-shadow:none;margin-left:8px}
 .btn-ghost:hover{background:var(--tint-1);color:var(--brand-ink)}
@@ -148,7 +153,27 @@ ul.notes li{margin:.45em 0}
 .ad-slot{margin:var(--s3) auto;text-align:center}
 .ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#666);text-align:center;margin-bottom:6px}
 .ad-slot.filled .ad-label{display:block}
-@media (max-width:760px){.ad-slot.leader-slot{display:none}}
+/* CLS reserves (Phase 2): each slot reserves its format height BEFORE ads.js
+   fills it, so surrounding content never shifts on load. Reserves include
+   24px for the "Advertisement" label ads.js reveals when filled
+   (11px font at 1.65 line-height ≈18px + 6px margin). Slots stay in normal
+   flow (no positioning), so they can never overlay the checker or verdict. */
+/* page-top: 728x90 leaderboard */
+.ad-slot[data-slot="page-top"]{min-height:calc(90px + 24px)}
+/* in-content: 300x250 */
+.ad-slot[data-slot="in-content"]{min-height:calc(250px + 24px)}
+/* page-bottom: 300x250 banner + native unit below it. The native unit's
+   height is set by the network and varies, so 250px is a floor, not a cap:
+   it removes the banner's shift; any residual shift is the native unit only. */
+.ad-slot[data-slot="page-bottom"]{min-height:calc(250px + 24px)}
+@media (max-width:760px){
+  /* Pre-existing rule kept: the fixed 728px-wide leaderboard is not rendered
+     on small screens at all (it would overflow the viewport), so the top slot
+     needs no reserve at this width — display:none cannot shift content.
+     The 300x250 slots render at the same size on mobile; reserves unchanged. */
+  .ad-slot.leader-slot{display:none}
+  .ad-slot[data-slot="in-content"],.ad-slot[data-slot="page-bottom"]{min-height:calc(250px + 24px)}
+}
 
 /* My packing list — verdict colours/grouping are meaning, unchanged */
 .pack-empty{color:var(--muted)}
@@ -165,7 +190,7 @@ ul.notes li{margin:.45em 0}
 .pack-declare{border-left:6px solid #B26A00;background:#FFFDF4}
 .pack-banned{border:3px solid #B3261E;background:#FDECEB}
 .pack-banned h3{color:#B3261E;font-size:1.3rem;text-transform:uppercase;letter-spacing:.03em}
-.pack-remove{background:none;border:1px solid var(--line);border-radius:var(--r-s);padding:2px 10px;font-size:.82rem;cursor:pointer;color:var(--muted);margin-left:6px}
+.pack-remove{background:none;border:1px solid var(--line);border-radius:var(--r-s);padding:2px 10px;font-size:.82rem;cursor:pointer;color:var(--muted);margin-left:6px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
 .pack-remove:hover{border-color:#B3261E;color:#B3261E}
 
 /* Trip risk summary (inside the packing list) */
@@ -207,11 +232,14 @@ button,input,select,textarea{font:inherit}
 ::selection{background:var(--tint-2);color:var(--ink)}
 :focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
 .hero-home :focus-visible,.closing-band :focus-visible,.site-foot :focus-visible{outline-color:color-mix(in srgb, var(--brand) 38%, #fff)}
-.card{transition:transform .18s,box-shadow .18s}
+.card{transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
 .card:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none !important;animation:none !important}
   .btn:hover,.card:hover{transform:none}
+  /* Explicit: the Phase 2 verdict stamp-in is off under reduced motion
+     (also covered by the universal rule above). */
+  .verdict{animation:none}
 }
 
 /* Print: the packing list is the page */

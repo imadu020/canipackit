@@ -237,7 +237,7 @@ PACKLIST_HTML = """<section class="tool" id="packing-list">
     <button type="button" class="btn" id="pack-print">Print my list</button>
     <button type="button" class="btn btn-ghost" id="pack-clear">Clear list</button>
   </p>
-  <p class="small"><strong>Saved on this device only.</strong> Your list is stored in this browser on this device — it is never uploaded, there is no account, and it disappears if you clear your browser data. Verdicts are guidance from official biosecurity sources (checked 5 December 2026): always confirm with the official customs source linked on each verdict before you travel, because the officer at the border makes the final decision.</p>
+  <p class="small"><strong>Saved on this device only.</strong> Your list is stored in this browser on this device — it is never uploaded, there is no account, and it disappears if you clear your browser data. Verdicts are guidance from official biosecurity sources (checked 5 December 2026): always confirm with the official customs source named on each verdict — linked where the authority publishes a traveller page — before you travel, because the officer at the border makes the final decision.</p>
 </section>
 <script src="/assets/js/packlist.js"></script>"""
 
@@ -272,20 +272,20 @@ FAQ_HTML = """
 
 PAGES["index.html"] = page(
     "CanIPackIt — Can I Pack This Food? Checker for 16 Destinations",
-    "Free checker: 34 common foods — dates, honey, spices, homemade pickle, meat, cheese, pet food — against the biosecurity rules of 16 destinations: 544 combinations, each verdict linked to its official source. Pack it, declare it, or leave it.",
+    "Free checker: 34 common foods — dates, honey, spices, homemade pickle, meat, cheese, pet food — against the biosecurity rules of 16 destinations: 544 combinations, each verdict drawn from the destination's official biosecurity or customs authority — linked where the authority publishes a traveller page. Pack it, declare it, or leave it.",
     "/", f"""
 <section class="hero-home bleed on-deep">
   <div class="band-in">
   <p class="eyebrow">Free food &amp; biosecurity checker</p>
   <h1>Know before you pack: <span>will the border take your food?</span></h1>
-  <p class="lede">Get the answer in seconds — <strong>free, no sign-up</strong>. Every year, travellers lose food — and sometimes hundreds in fines — over a packet of dates, a jar of honey or a homemade pickle they did not know was banned. Check before you pack: 34 foods × 16 destinations = <strong>544 combinations</strong>, three plain answers — pack it, declare it, or do not bring it — every verdict linked to the official page it came from.</p>
+  <p class="lede">Get the answer in seconds — <strong>free, no sign-up</strong>. Every year, travellers lose food — and sometimes hundreds in fines — over a packet of dates, a jar of honey or a homemade pickle they did not know was banned. Check before you pack: 34 foods × 16 destinations = <strong>544 combinations</strong>, three plain answers — pack it, declare it, or do not bring it — every verdict drawn from the destination's official biosecurity or customs authority, linked where the authority publishes a traveller page.</p>
   {CHECKER_HTML}
   <div class="panel-pack">
     <div class="panel-pack-head"><strong>A real packing list</strong><span class="panel-dest">Flying to: United Kingdom</span></div>
     <ul>
       <li><span class="panel-item">Cheese</span><span class="pack-chip chip-banned">Do not bring it</span></li>
       <li><span class="panel-item">Honey</span><span class="pack-chip chip-declare">Declare it</span></li>
-      <li><span class="panel-item">Fresh fruit</span><span class="pack-chip chip-declare">Declare it</span></li>
+      <li><span class="panel-item">Fresh fruit</span><span class="pack-chip chip-banned">Do not bring it</span></li>
       <li><span class="panel-item">Dates</span><span class="pack-chip chip-allowed">Allowed</span></li>
       <li><span class="panel-item">Whole spices (with seeds)</span><span class="pack-chip chip-allowed">Allowed</span></li>
     </ul>
@@ -300,7 +300,7 @@ PAGES["index.html"] = page(
     <div class="stat"><b>544</b><span>food × destination verdicts</span></div>
     <div class="stat"><b>3</b><span>plain answers: pack, declare, or don't bring</span></div>
   </div>
-  <p class="proof-src">Every verdict is summarised from the destination's official biosecurity source — Australia's DAFF, New Zealand's MPI, US CBP/APHIS, GOV.UK, the European Commission, Japan's MAFF, Singapore's SFA, Canada's CFIA — and linked on the result.</p>
+  <p class="proof-src">Every verdict is summarised from the destination's official biosecurity or customs authority — Australia's DAFF, New Zealand's MPI, US CBP/APHIS, GOV.UK, the European Commission, Japan's MAFF, Singapore's SFA, Canada's CFIA — named on every result, and linked where the authority publishes a traveller page. Verdicts checked against official sources, December 2026.</p>
 </section>
 {PACKLIST_HTML}
 <section class="sec">
@@ -355,9 +355,10 @@ PAGES["australia-food-rules/index.html"] = page(
 <li><strong>Eggs</strong> in shell.</li>
 <li><strong>Seeds for planting</strong> — unprocessed seeds are refused unless the species is permitted and inspected.</li>
 <li><strong>Homemade cooked food</strong> — unverifiable, and refused.</li>
+<li><strong>Raw (uncooked) rice</strong> — not permitted into Australia; it will be destroyed. (Cooked/processed rice products are a different case — declare them.)</li>
 </ul>
 <h2>Declare and usually keep</h2>
-<p>Dates and dried fruit, cheese (commercially packaged), honey (declare — some origins restricted, and Western Australia has extra rules), spices, rice and lentils, nuts, chocolate and packaged snacks, baby formula, ghee in sealed commercial packaging, dried fish. All of it goes on the card; an officer or a detector dog takes a look; most of it walks through with you.</p>
+<p>Dates and dried fruit, cheese (commercially packaged), honey (declare — some origins restricted, and Western Australia has extra rules), spices, lentils and dried beans (declare and inspect), nuts, chocolate and packaged snacks, baby formula, ghee in sealed commercial packaging, dried fish. All of it goes on the card; an officer or a detector dog takes a look; most of it walks through with you. Raw rice is the exception in the grains family: do not pack it — DAFF does not permit uncooked rice into Australia, and declared or not, it will be destroyed.</p>
 <h2>The fine scale</h2>
 <p>Australia prices undeclared biosecurity goods in penalty units — one unit is A$364 since 1 July 2026. Typical on-the-spot infringements: <strong>2 units (A$728)</strong> for ordinary undeclared goods, <strong>6 units (A$2,184)</strong> for fresh fruit and vegetables, <strong>12 units (A$4,368)</strong> for meat and seeds, <strong>20 units (A$7,280)</strong> for concealed goods. Visitors can also have their <strong>visa cancelled</strong> for serious undeclared items. Declaring the same items costs nothing — worst case, they are destroyed.</p>
 <p><a href="/">Check your item in the checker →</a></p>
@@ -382,7 +383,8 @@ PAGES["uk-meat-dairy-ban/index.html"] = page(
 <li><strong>Infant milk and baby food</strong>, and foods for medical reasons — within small personal limits (2 kg under the EU-style exemption rules GB applies).</li>
 <li>Products with only trace dairy baked in — chocolate and biscuits are fine; they are not “dairy products” for this ban.</li>
 <li>Fish — up to 20 kg of fishery products is allowed from most origins.</li>
-<li>Fruit, vegetables, nuts, spices, dried fruit, rice — fine, some plant items need declaring.</li>
+<li>Nuts, spices, dried fruit and rice — fine, some plant items need declaring.</li>
+<li><strong>Fresh fruit and vegetables from outside the EU</strong> — most need a phytosanitary (plant health) certificate, without which they are not allowed in. GOV.UK exempts only a short list from that certificate requirement: pineapple, kiwi, coconut, citrus fruit (such as oranges, lemons, limes and grapefruit), kumquat, persimmon, durian, curry leaves, bananas and plantain, mangoes, dates, passion fruit and guava — plus processed and packaged plant products, peeled and processed nuts or nut butters, and certain grains such as rice. Anything else fresh — apples, peppers, leafy vegetables and the rest — needs the certificate, so for a traveller the practical answer is do not bring it.</li>
 </ul>
 <h2>Enforcement</h2>
 <p>Banned items are seized and destroyed. In serious cases in England, fines reach <strong>£5,000</strong>. Northern Ireland follows EU rules rather than GB rules — the same ban reaches the same result by a different road there.</p>
@@ -632,7 +634,7 @@ PAGES["matrix/index.html"] = page(
     "Browse every food against every destination in one filterable grid: filter by food, by destination or by verdict, and open any combination pre-filled in the checker.",
     "/matrix/", """
 <section class="hero"><h1>The full matrix: <span>every food, every destination</span></h1>
-<p class="lede">The whole checker on one page. Filter by food, by destination or by verdict — the counts below are worked out live from the checker's own data — then tap any combination to open it pre-filled in the checker, with its official source.</p></section>
+<p class="lede">The whole checker on one page. Filter by food, by destination or by verdict — the counts below are worked out live from the checker's own data — then tap any combination to open it pre-filled in the checker, with its official source named — and linked where the authority publishes a traveller page.</p></section>
 <section class="tool" id="matrix">
   <h2>Filter the matrix</h2>
   <div class="tool-grid">
@@ -655,7 +657,7 @@ PAGES["matrix/index.html"] = page(
 
 PAGES["about/index.html"] = page(
     "About CanIPackIt — How the Verdicts Are Decided",
-    "CanIPackIt turns official biosecurity rules — Australia's DAFF, MPI, CBP/APHIS, GOV.UK, EU regulations, Japan MAFF, Singapore SFA, India CBIC — into pack / declare / don't-bring answers for 34 foods and 16 destinations, each verdict linked to its official source.",
+    "CanIPackIt turns official biosecurity rules — Australia's DAFF, MPI, CBP/APHIS, GOV.UK, EU regulations, Japan MAFF, Singapore SFA, India CBIC — into pack / declare / don't-bring answers for 34 foods and 16 destinations, each verdict drawn from the destination's official biosecurity or customs authority — linked where the authority publishes a traveller page.",
     "/about/", f"""
 <section class="hero"><h1>About <span>CanIPackIt</span></h1></section>
 <section>
@@ -663,7 +665,7 @@ PAGES["about/index.html"] = page(
 <h2>How a verdict is made</h2>
 <p>Each food belongs to a category (meat, dairy, produce, seeds…) and each destination’s official rules are applied to that category. Where a country declares everything (Australia, New Zealand, the US, Canada), the floor verdict is “declare”. Where a ban exists (UK/EU meat and dairy, NZ honey, Japan and China meat), the verdict is “do not bring it”, however the item is packaged.</p>
 <h2>The limits, honestly</h2>
-<p>Verdicts are the general rule for personal quantities. Your <strong>origin country’s</strong> disease status can tighten them — fresh produce and meat are refused by origin as often as by item — and the officer at the border always decides. When the checker and an officer disagree, the officer is right. Rules checked {CHECKED}; we re-check on a rolling basis.</p>
+<p>Verdicts are the general rule for personal quantities. Your <strong>origin country’s</strong> disease status can tighten them — fresh produce and meat are refused by origin as often as by item — and the officer at the border always decides. When the checker and an officer disagree, the officer is right. Verdicts checked against official sources, December 2026. Rules checked {CHECKED}; we re-check on a rolling basis.</p>
 <p>{DISCLAIMER}</p>
 </section>""")
 

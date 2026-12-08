@@ -45,25 +45,25 @@ ok("matrix rendered HTML has exactly 544 linked cells, each pre-filling the chec
    Hand-computed from the checker data (counted by hand from the
    category maps in tool.js and cross-checked below against a direct
    verdictFor sweep):
-     all 544:            allowed 163 · declare 293 · banned 88
-     honey (16 dests):   allowed 6 · declare 9 · banned 1 (NZ only)
+     all 544:            allowed 156 · declare 294 · banned 94 (UAE homemade-food banned per Dubai Customs list, coordinator fix 8 Dec)
+     honey (16 dests):   allowed 5 · declare 10 · banned 1 (NZ only)
      Australia (34):     allowed 0 · declare 24 · banned 10
-     Japan allowed:      5      cheese banned: 2      banned total: 88 */
+     Japan allowed:      5      cheese banned: 2      banned total: 94 */
 ok("matrix filter counts match hand-computed subsets", () => {
-  assert.deepStrictEqual(matrix.countByVerdict(cells), { allowed: 163, declare: 293, banned: 88, total: 544 });
+  assert.deepStrictEqual(matrix.countByVerdict(cells), { allowed: 156, declare: 294, banned: 94, total: 544 });
   assert.deepStrictEqual(matrix.countByVerdict(matrix.filterCells(cells, { item: "honey" })),
-    { allowed: 6, declare: 9, banned: 1, total: 16 });
+    { allowed: 5, declare: 10, banned: 1, total: 16 });
   assert.deepStrictEqual(matrix.countByVerdict(matrix.filterCells(cells, { dest: "australia" })),
     { allowed: 0, declare: 24, banned: 10, total: 34 });
   assert.strictEqual(matrix.filterCells(cells, { dest: "japan", verdict: "allowed" }).length, 5);
   assert.strictEqual(matrix.filterCells(cells, { item: "cheese", verdict: "banned" }).length, 2);
-  assert.strictEqual(matrix.filterCells(cells, { verdict: "banned" }).length, 88);
+  assert.strictEqual(matrix.filterCells(cells, { verdict: "banned" }).length, 94);
   assert.strictEqual(matrix.filterCells(cells, { item: "honey", dest: "new-zealand", verdict: "banned" }).length, 1);
   assert.strictEqual(matrix.filterCells(cells, { item: "honey", dest: "new-zealand", verdict: "allowed" }).length, 0);
   // cross-check the hand numbers against a direct verdictFor sweep
   const sweep = { allowed: 0, declare: 0, banned: 0 };
   for (const [id] of checker.ITEMS) for (const d of Object.keys(checker.DESTS)) sweep[checker.verdictFor(id, d).verdict]++;
-  assert.deepStrictEqual(sweep, { allowed: 163, declare: 293, banned: 88 });
+  assert.deepStrictEqual(sweep, { allowed: 156, declare: 294, banned: 94 });
   assert.ok(matrix.countText(cells, cells).startsWith("Showing 544 of 544 combinations"));
   assert.ok(matrix.countText(matrix.filterCells(cells, { item: "honey" }), cells)
     .startsWith("Showing 16 of 544 combinations"));
@@ -75,21 +75,22 @@ const SEEDED = [
   { item: "honey", dest: "european-union" },  // allowed
   { item: "dates", dest: "australia" },       // declare
   { item: "cheese", dest: "united-kingdom" }, // banned
-  { item: "chocolate", dest: "united-states" }, // allowed
+  { item: "chocolate", dest: "united-states" }, // declare (was wrongly "allowed": US requires declaring ALL food)
   { item: "raw-meat", dest: "japan" }         // banned
 ];
 ok("summary counts for a seeded list match the checker's per-item verdicts exactly", () => {
   const s = pack.summarizeEntries(SEEDED, checker.verdictFor);
   assert.strictEqual(s.total, 6);
-  assert.strictEqual(s.allowed, 2);
-  assert.strictEqual(s.declare, 1);
+  assert.strictEqual(s.allowed, 1);
+  assert.strictEqual(s.declare, 2);
   assert.strictEqual(s.banned, 3);
   // independently recomputed from verdictFor, item by item
   const want = { allowed: 0, declare: 0, banned: 0 };
   for (const e of SEEDED) want[checker.verdictFor(e.item, e.dest).verdict]++;
   assert.deepStrictEqual({ allowed: s.allowed, declare: s.declare, banned: s.banned }, want);
   // restricted entries carry the checker's published note verbatim
-  assert.strictEqual(s.restricted.length, 1);
+  // (2 restricted now: dates->AU and chocolate->US, both declare)
+  assert.strictEqual(s.restricted.length, 2);
   assert.strictEqual(s.restricted[0].itemId, "dates");
   assert.strictEqual(s.restricted[0].why, checker.verdictFor("dates", "australia").why);
   assert.strictEqual(s.restricted[0].fine, checker.verdictFor("dates", "australia").fine);

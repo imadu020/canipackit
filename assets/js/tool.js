@@ -2,7 +2,7 @@
    Pure logic exported for headless tests; DOM wiring in the browser only.
    Category-level verdicts from official biosecurity sources (DAFF/ABF,
    MPI, CBP/APHIS, GOV.UK, EU Reg. 2019/2122, MAFF Japan, SFA, GACC),
-   checked 5 Dec 2026. Verdicts are guidance: the officer at the border
+   checked 8 Dec 2026. Verdicts are guidance: the officer at the border
    decides, and origin-country disease rules can tighten any verdict. */
 (function () {
   "use strict";
@@ -56,19 +56,20 @@
   var DESTS = {
     australia: { name: "Australia", fine: "Undeclared items found: on-the-spot fines from A$728 (2 penalty units) up to A$7,280 for concealed goods — and your visa can be cancelled. Declaring is never fined.",
       srcName: "Australia DAFF — Bringing or mailing goods to Australia", srcUrl: "https://www.agriculture.gov.au/travelling/bringing-mailing-goods",
-      cats: M(D, { produce: B, "meat-raw": B, "meat-cooked": B, "meat-dried": B, "meat-processed": B, eggs: B, seeds: B, homemade: B, petfood: D }) },
+      cats: M(D, { produce: B, "meat-raw": B, "meat-cooked": B, "meat-dried": D, "meat-processed": B, eggs: B, seeds: D, homemade: B, petfood: B }),
+      items: { rice: B } },
     "new-zealand": { name: "New Zealand", fine: "Failing to declare a risk item: NZ$400 instant fine, even by accident. Deliberate smuggling: up to NZ$100,000 and deportation. Declaring is never fined.",
       srcName: "NZ MPI — How to declare items when arriving in NZ", srcUrl: "https://www.mpi.govt.nz/bring-send-to-nz/bringing-and-posting-items-to-nz/how-to-declare-items-when-arriving-in-nz",
-      cats: M(D, { produce: B, "meat-raw": B, "meat-cooked": B, "meat-dried": B, "meat-processed": B, eggs: B, honey: B, homemade: B, petfood: D }) },
+      cats: M(D, { produce: B, "meat-raw": B, "meat-cooked": B, "meat-dried": B, "meat-processed": B, eggs: B, honey: B, homemade: B, petfood: D, seeds: B }) },
     "united-states": { name: "United States", fine: "Failure to declare agricultural items can bring civil penalties (CBP publishes up to US$1,000 for a first offence) and the items are seized. Declaring is never fined.",
       srcName: "USDA APHIS — Coffee, teas, honey, nuts and spices for travellers", srcUrl: "https://www.aphis.usda.gov/traveling-with-ag-products/coffee-tea-honey-nuts-spices",
-      cats: M(D, { "meat-raw": B, processed: A, baby: A, honey: A, petfood: D }) },
+      cats: M(D, { "meat-raw": B, produce: B, petfood: D }) },
     canada: { name: "Canada", fine: "You must declare all food by law. Undeclared food can bring a monetary penalty of up to CAD 1,300 and seizure. Declaring is never fined. CFIA personal-use limits are commonly 20 kg per food category (eggs: 5 dozen).",
       srcName: "CBSA — Be aware and declare (food, plants and animals)", srcUrl: "https://www.cbsa-asfc.gc.ca/services/fpa-apa/regs-eng.html",
       cats: M(D, { petfood: D }) },
     "united-kingdom": { name: "United Kingdom (Great Britain)", fine: "Banned items are seized and destroyed; in serious cases in England fines reach £5,000. Rules differ slightly for Northern Ireland. Pet food from outside the EU is allowed only for a pet's medical needs, up to 2 kg (GOV.UK).",
       srcName: "GOV.UK — Bringing food into Great Britain", srcUrl: "https://www.gov.uk/bringing-food-into-great-britain/print",
-      cats: M(A, { dairy: B, "meat-raw": B, "meat-cooked": B, "meat-dried": B, "meat-processed": B, "meat-canned": B, eggs: B, sweets: B, homemade: B, petfood: B, produce: D, honey: D, seeds: D, fish: D }) },
+      cats: M(A, { dairy: B, "meat-raw": B, "meat-cooked": B, "meat-dried": B, "meat-processed": B, "meat-canned": B, eggs: B, sweets: B, homemade: B, petfood: B, produce: B, honey: D, seeds: D, fish: D }) },
     "european-union": { name: "European Union", fine: "Meat and dairy from outside the EU are seized and destroyed at the border. The ban is absolute for personal luggage, whatever the packaging. Other animal products such as honey and eggs are allowed up to 2 kg per person (European Commission, Regulation 2019/2122).",
       srcName: "European Commission — Personal imports", srcUrl: "https://food.ec.europa.eu/animals/animal-products-movements/personal-imports_en",
       cats: M(A, { dairy: B, "meat-raw": B, "meat-cooked": B, "meat-dried": B, "meat-processed": B, "meat-canned": B, sweets: B, homemade: B, petfood: B, produce: D, seeds: D, fish: D }) },
@@ -78,23 +79,23 @@
     singapore: { name: "Singapore", fine: "Meat is allowed only from SFA-approved countries, up to 5 kg per person. Unapproved meat is seized. Fish and seafood: up to 5 kg; shell eggs: up to 30, from approved sources only.",
       srcName: "Singapore Food Agency — Food products allowed for private consumption", srcUrl: "https://www.sfa.gov.sg/bringing-food-for-private-consumption-from-overseas/list-of-food---food-products-allowed",
       cats: M(A, { "meat-raw": B, "meat-cooked": B, "meat-dried": B, "meat-processed": B, "meat-canned": B, homemade: B, eggs: D, seeds: D, herbs: D, petfood: D }) },
-    uae: { name: "United Arab Emirates", fine: "Personal quantities of most foods are accepted; commercial-looking quantities are treated as imports and need permits.",
-      srcName: "UAE customs guidance for travellers",
-      cats: M(A, { "meat-raw": D, "meat-cooked": D, "meat-dried": D, "meat-processed": D, "meat-canned": D, produce: D, grains: D, seeds: D, petfood: D }) },
+    uae: { name: "United Arab Emirates", fine: "Personal quantities of most foods are accepted; commercial-looking quantities are treated as imports and need permits. Cooked and home-made foods are on Dubai Customs' banned-items list for passenger luggage.",
+      srcName: "Dubai Customs \u2014 Permitted Luggage & Items (UAE traveller guidance)", srcUrl: "https://www.dubaicustoms.gov.ae/en/mobile/Pages/PermittedItems.aspx",
+      cats: M(A, { "meat-raw": D, "meat-cooked": D, "meat-dried": D, "meat-processed": D, "meat-canned": D, produce: D, grains: D, seeds: D, petfood: D, homemade: B }) },
     "saudi-arabia": { name: "Saudi Arabia", fine: "Pork and pork products are prohibited absolutely and are confiscated. Other personal foods are generally accepted in personal quantities.",
-      srcName: "Saudi ZATCA customs guidance for travellers",
+      srcName: "Saudi ZATCA \u2014 Restricted or Prohibited Goods (travellers)", srcUrl: "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/customs-individual/Prohibited-goods.aspx",
       cats: M(A, { "meat-raw": D, "meat-cooked": D, "meat-dried": D, "meat-processed": D, "meat-canned": D, produce: D, seeds: D, petfood: D }) },
     qatar: { name: "Qatar", fine: "Personal quantities of most foods are accepted; pork products are restricted and are sold only through licensed channels.",
       srcName: "Qatar customs guidance for travellers",
       cats: M(A, { "meat-raw": D, "meat-cooked": D, "meat-dried": D, "meat-processed": D, "meat-canned": D, produce: D, seeds: D, petfood: D }) },
     malaysia: { name: "Malaysia", fine: "Meat and meat products need an import permit and halal certification; unpermitted meat in personal luggage is commonly confiscated.",
-      srcName: "Malaysia customs guidance for travellers",
+      srcName: "Royal Malaysian Customs \u2014 Traveler's Guide", srcUrl: "https://www.customs.gov.my/en/individu/pengembara/travelers-guide",
       cats: M(D, { processed: A, baby: A, petfood: D }) },
     turkey: { name: "Türkiye", fine: "Raw meat is not accepted in personal luggage; processed personal foods in modest quantities are generally accepted.",
-      srcName: "Türkiye customs guidance for travellers",
+      srcName: "Türkiye Ministry of Foreign Affairs \u2014 Information on Turkish Customs", srcUrl: "https://www.mfa.gov.tr/turkiye_ye-ait-gumruk-bilgileri.en.mfa",
       cats: M(D, { "meat-raw": B, processed: A, baby: A, petfood: D }) },
     china: { name: "China", fine: "Meat in any form and fresh fruit are on China's prohibited list for passenger baggage and are confiscated.",
-      srcName: "China customs (GACC) prohibited-items list for passenger baggage",
+      srcName: "China customs (GACC) prohibited-items list for passenger baggage (MFA consulate guidance)", srcUrl: "https://sydney.china-consulate.gov.cn/eng/zlgdt/previous2024b_/202208/t20220825_10752452.htm",
       cats: M(D, { "meat-raw": B, "meat-cooked": B, "meat-dried": B, "meat-processed": B, "meat-canned": B, produce: B, eggs: B, seeds: B, homemade: B, petfood: B, processed: A, baby: A }) },
     "south-korea": { name: "South Korea", fine: "All meat products and fresh fruit are prohibited in passenger baggage and are confiscated; undeclared animal products can bring fines.",
       srcName: "South Korea animal and plant quarantine guidance for travellers",
@@ -135,7 +136,11 @@
     for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i][0] === itemId) item = ITEMS[i];
     var dest = DESTS[destId];
     if (!item || !dest) return null;
-    var v = dest.cats[item[2]] || dest.cats.base;
+    /* Item-level override (dest.items[itemId]) wins over the category
+       verdict — for items whose official rule differs from their
+       category (e.g. Australia: raw rice is banned while lentils,
+       also grains, are declare). */
+    var v = (dest.items && dest.items[itemId]) || dest.cats[item[2]] || dest.cats.base;
     /* "What to do instead" is surfaced ONLY where the destination data
        already carries an alternative/disposal note for this category
        (dest.alt / dest.disposal maps). No destination data carries one
@@ -162,7 +167,7 @@
     var advice = r.verdict === "allowed"
       ? "You can pack it. Keep it in its original sealed packaging — that is what makes it low-risk."
       : r.verdict === "declare"
-      ? "You can usually bring it, but you must declare it on your arrival form and let an officer inspect it. Declaring costs you a few minutes and possibly the item. Not declaring is the offence."
+      ? "You may be able to bring it — you must declare it and it will be inspected. If it is not allowed it will be taken from you, but declaring is never fined."
       : "Leave it out of the bag. If it is found — declared or not — it will be taken and destroyed, and in strict countries the fine follows.";
     out.innerHTML = '<div class="verdict ' + L[1] + '"><span class="v-tag">' + L[0] + '</span>' +
       "<h3>" + r.item + " → " + r.dest + "</h3><p>" + advice + "</p><p>" + r.why + "</p>" +
