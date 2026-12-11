@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CanIPackIt — Can I Pack This Food? Checker for 16 Destinations</title>
-<meta name="description" content="Free checker: 34 common foods — dates, honey, spices, homemade pickle, meat, cheese, pet food — against the biosecurity rules of 16 destinations: 544 combinations, each verdict drawn from the destination's official biosecurity or customs authority — linked where the authority publishes a traveller page. Pack it, declare it, or leave it.">
+<meta name="description" content="Free checker: can you pack honey, dates, spices, pickle, meat or cheese? 34 foods × 16 destinations = 544 verdicts from official biosecurity sources.">
 <link rel="canonical" href="https://canipackit.pages.dev/">
 <meta name="google-site-verification" content="4cG-Xgdo_r61ClE7yeh8MrbAPYSqcxFUXi9z2Y-alfo">
 <meta name="msvalidate.01" content="1E87C6B7FD19545AFC1FB12AB9DDC39A">
@@ -18,12 +18,12 @@ gtag('config', 'G-WSRVNBKVH6');
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CanIPackIt">
 <meta property="og:title" content="CanIPackIt — Can I Pack This Food? Checker for 16 Destinations">
-<meta property="og:description" content="Free checker: 34 common foods — dates, honey, spices, homemade pickle, meat, cheese, pet food — against the biosecurity rules of 16 destinations: 544 combinations, each verdict drawn from the destination's official biosecurity or customs authority — linked where the authority publishes a traveller page. Pack it, declare it, or leave it.">
+<meta property="og:description" content="Free checker: can you pack honey, dates, spices, pickle, meat or cheese? 34 foods × 16 destinations = 544 verdicts from official biosecurity sources.">
 <meta property="og:url" content="https://canipackit.pages.dev/">
 <meta property="og:image" content="https://canipackit.pages.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CanIPackIt — Can I Pack This Food? Checker for 16 Destinations">
-<meta name="twitter:description" content="Free checker: 34 common foods — dates, honey, spices, homemade pickle, meat, cheese, pet food — against the biosecurity rules of 16 destinations: 544 combinations, each verdict drawn from the destination's official biosecurity or customs authority — linked where the authority publishes a traveller page. Pack it, declare it, or leave it.">
+<meta name="twitter:description" content="Free checker: can you pack honey, dates, spices, pickle, meat or cheese? 34 foods × 16 destinations = 544 verdicts from official biosecurity sources.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/icons/favicon-48.png">
@@ -55,6 +55,13 @@ gtag('config', 'G-WSRVNBKVH6');
   <p class="eyebrow">01 · Check it</p>
   <h2>The checker</h2>
   <p>Pick the food and the destination. Three answers are possible: pack it, declare it, or do not bring it.</p>
+  <div class="cp-search-row">
+    <label for="cp-search">Search a food (try “achar”, “barfi” or “honey”)
+      <input type="search" id="cp-search" placeholder="Type a food name…" autocomplete="off">
+    </label>
+    <div id="cp-suggest" class="quick-row" aria-live="polite"></div>
+    <div class="quick-row"><span class="small">Popular checks:</span><span id="cp-chips" class="quick-row"></span></div>
+  </div>
   <div class="tool-grid">
     <label>Food or item
       <select id="cp-item"></select>
@@ -140,6 +147,9 @@ gtag('config', 'G-WSRVNBKVH6');
     <div class="card"><h3>Baby food</h3><p>The one category every border treats gently — formula and baby food rules. <a href="/baby-food-and-formula/">Baby food →</a></p></div>
     <div class="card"><h3>Japan</h3><p>No meat without a Japan-issued inspection certificate — and no most fresh fruit or vegetables either. <a href="/japan-food-rules/">Japan rules →</a></p></div>
     <div class="card"><h3>Singapore</h3><p>A limits system, not a ban: meat up to 5 kg, but only from SFA-approved countries. <a href="/singapore-food-rules/">Singapore rules →</a></p></div>
+    <div class="card"><h3>Canada</h3><p>Declare all food by law — up to CAD 1,300 if you do not. 20 kg per category personal-use limits. <a href="/canada-food-rules/">Canada rules →</a></p></div>
+    <div class="card"><h3>China</h3><p>Meat in any form and fresh fruit are prohibited in passenger baggage and confiscated. <a href="/china-food-rules/">China rules →</a></p></div>
+    <div class="card"><h3>UAE</h3><p>Most personal foods accepted — but homemade cooked food is on Dubai Customs' banned list. <a href="/uae-food-rules/">UAE rules →</a></p></div>
     <div class="card"><h3>India</h3><p>The arrival declaration asks about meat, dairy and seeds/plants by name — declare them. <a href="/india-food-rules/">India rules →</a></p></div>
   </div>
   <p class="eyebrow">From home</p>

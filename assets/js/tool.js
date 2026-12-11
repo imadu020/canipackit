@@ -131,6 +131,31 @@
     petfood: "Pet food counts as an animal product in biosecurity law, not as a souvenir. The UK and EU allow it from outside their area only where a pet needs it for medical reasons (up to 2 kg, branded and unopened); meat-based pet food follows the meat rules in Japan, China and South Korea."
   };
 
+  var ALIASES = {
+    pickle: "achar mango pickle", mithai: "barfi laddu gulab jamun sweets",
+    ghee: "butter desi ghee", dates: "khajoor", "baby-formula": "formula milk powder infant",
+    honey: "shahad", jerky: "biltong dried meat", sausages: "salami pepperoni cured",
+    "planting-seeds": "seeds garden planting", herbs: "herbal tea",
+    "homemade-food": "biryani curry home cooked", "cooked-meat": "kebab curry chicken",
+    "protein-powder": "whey protein", "pet-food": "dog food cat food kibble",
+    "dried-fish": "bombay duck seafood", masala: "garam masala spices powder",
+    cheese: "paneer", eggs: "anda", rice: "chawal basmati", lentils: "dal daal beans"
+  };
+  function searchItems(query) {
+    var q = String(query || "").trim().toLowerCase();
+    if (!q) return [];
+    return ITEMS.filter(function (it) {
+      var hay = (it[1] + " " + (ALIASES[it[0]] || "")).toLowerCase();
+      return q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+    }).map(function (it) { return { id: it[0], name: it[1] }; });
+  }
+  function compareItem(itemId) {
+    return Object.keys(DESTS).map(function (k) {
+      var r = verdictFor(itemId, k);
+      return { destId: k, dest: DESTS[k].name, verdict: r ? r.verdict : null };
+    });
+  }
+
   function verdictFor(itemId, destId) {
     var item = null;
     for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i][0] === itemId) item = ITEMS[i];
@@ -151,7 +176,7 @@
              srcName: dest.srcName || "", srcUrl: dest.srcUrl || "" };
   }
 
-  var api = { ITEMS: ITEMS, DESTS: DESTS, verdictFor: verdictFor };
+  var api = { ITEMS: ITEMS, DESTS: DESTS, verdictFor: verdictFor, searchItems: searchItems, compareItem: compareItem };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   if (typeof window !== "undefined") { window.CanIPackIt = api; }
 
@@ -176,7 +201,12 @@
       (r.srcUrl
         ? '<p class="small"><strong>Official source:</strong> <a href="' + r.srcUrl + '" target="_blank" rel="noopener">' + r.srcName + "</a></p>"
         : '<p class="small"><strong>Official source:</strong> ' + r.srcName + "</p>") +
-      '<p class="small">Guidance from official biosecurity sources, checked 5 December 2026. The officer at the border decides, and rules for travellers from countries with active animal-disease outbreaks can be stricter than the general rule shown here.</p></div>';
+      '<p class="small">Guidance from official biosecurity sources, checked 5 December 2026. The officer at the border decides, and rules for travellers from countries with active animal-disease outbreaks can be stricter than the general rule shown here.</p>' +
+      '<p><button type="button" class="btn btn-ghost cp-copy" data-item="' + item + '" data-dest="' + dest + '">Copy this verdict + link</button> <span class="small cp-copied" aria-live="polite"></span></p></div>' +
+      '<div class="compare"><h3>Same food, every destination</h3><p class="small">Tap a destination to see its full verdict for ' + r.item.toLowerCase() + '.</p><div class="compare-grid">' +
+      compareItem(item).map(function (c) {
+        return '<button type="button" class="compare-chip chip-' + c.verdict + (c.destId === dest ? " is-current" : "") + '" data-compare-dest="' + c.destId + '" aria-pressed="' + (c.destId === dest) + '">' + c.dest + " · " + LABELS[c.verdict][0] + "</button>";
+      }).join("") + "</div></div>";
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -201,6 +231,58 @@
       apply(si, q.get("item")); apply(sd, q.get("dest"));
     } catch (err) { /* no query string support: default selection stands */ }
     si.addEventListener("change", render); sd.addEventListener("change", render);
+    /* Popular quick-picks */
+    var chips = document.getElementById("cp-chips");
+    if (chips && chips.appendChild) {
+      ["honey","cheese","dates","mithai","pickle","pet-food"].forEach(function (id) {
+        var it = ITEMS.filter(function (x) { return x[0] === id; })[0];
+        if (!it) return;
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "quick-chip"; b.textContent = it[1];
+        b.addEventListener("click", function () { si.value = id; render(); });
+        chips.appendChild(b);
+      });
+    }
+    /* Item search with aliases (achar, barfi, khajoor…) */
+    var search = document.getElementById("cp-search"), suggest = document.getElementById("cp-suggest");
+    if (search && suggest && search.addEventListener) {
+      search.addEventListener("input", function () {
+        var hits = searchItems(search.value).slice(0, 8);
+        suggest.innerHTML = "";
+        if (!search.value.trim()) return;
+        if (!hits.length) {
+          suggest.innerHTML = '<p class="small">No match in the 34 foods — try a simpler word (e.g. \u201choney\u201d, \u201cspices\u201d), or pick from the list below. If it is not listed, declare it at the border and let the officer decide.</p>';
+          return;
+        }
+        hits.forEach(function (h) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "quick-chip"; b.textContent = h.name;
+          b.addEventListener("click", function () { si.value = h.id; search.value = h.name; suggest.innerHTML = ""; render(); });
+          suggest.appendChild(b);
+        });
+      });
+      search.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        var hits = searchItems(search.value);
+        if (hits.length) { si.value = hits[0].id; suggest.innerHTML = ""; render(); }
+      });
+    }
+    /* Compare strip + copy verdict (delegated: verdict re-renders) */
+    var out = document.getElementById("cp-result");
+    if (out && out.addEventListener) out.addEventListener("click", function (e) {
+      var chip = e.target.closest ? e.target.closest("[data-compare-dest]") : null;
+      if (chip) { sd.value = chip.getAttribute("data-compare-dest"); render(); return; }
+      var copy = e.target.closest ? e.target.closest(".cp-copy") : null;
+      if (copy) {
+        var r = verdictFor(copy.getAttribute("data-item"), copy.getAttribute("data-dest"));
+        var url = window.location.origin + "/?item=" + copy.getAttribute("data-item") + "&dest=" + copy.getAttribute("data-dest") + "#checker";
+        var text = r.item + " \u2192 " + r.dest + ": " + LABELS[r.verdict][0] + ". " + url + " (guidance from official sources; the officer at the border decides)";
+        var done = function () { var n = out.querySelector(".cp-copied"); if (n) n.textContent = "Copied \u2713"; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+        else done();
+      }
+    });
     render();
   });
 })();

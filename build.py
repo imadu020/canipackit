@@ -214,6 +214,13 @@ CHECKER_HTML = """<section class="tool" id="checker">
   <p class="eyebrow">01 · Check it</p>
   <h2>The checker</h2>
   <p>Pick the food and the destination. Three answers are possible: pack it, declare it, or do not bring it.</p>
+  <div class="cp-search-row">
+    <label for="cp-search">Search a food (try “achar”, “barfi” or “honey”)
+      <input type="search" id="cp-search" placeholder="Type a food name…" autocomplete="off">
+    </label>
+    <div id="cp-suggest" class="quick-row" aria-live="polite"></div>
+    <div class="quick-row"><span class="small">Popular checks:</span><span id="cp-chips" class="quick-row"></span></div>
+  </div>
   <div class="tool-grid">
     <label>Food or item
       <select id="cp-item"></select>
@@ -272,7 +279,7 @@ FAQ_HTML = """
 
 PAGES["index.html"] = page(
     "CanIPackIt — Can I Pack This Food? Checker for 16 Destinations",
-    "Free checker: 34 common foods — dates, honey, spices, homemade pickle, meat, cheese, pet food — against the biosecurity rules of 16 destinations: 544 combinations, each verdict drawn from the destination's official biosecurity or customs authority — linked where the authority publishes a traveller page. Pack it, declare it, or leave it.",
+    "Free checker: can you pack honey, dates, spices, pickle, meat or cheese? 34 foods × 16 destinations = 544 verdicts from official biosecurity sources.",
     "/", f"""
 <section class="hero-home bleed on-deep">
   <div class="band-in">
@@ -325,6 +332,9 @@ PAGES["index.html"] = page(
     <div class="card"><h3>Baby food</h3><p>The one category every border treats gently — formula and baby food rules. <a href="/baby-food-and-formula/">Baby food →</a></p></div>
     <div class="card"><h3>Japan</h3><p>No meat without a Japan-issued inspection certificate — and no most fresh fruit or vegetables either. <a href="/japan-food-rules/">Japan rules →</a></p></div>
     <div class="card"><h3>Singapore</h3><p>A limits system, not a ban: meat up to 5 kg, but only from SFA-approved countries. <a href="/singapore-food-rules/">Singapore rules →</a></p></div>
+    <div class="card"><h3>Canada</h3><p>Declare all food by law — up to CAD 1,300 if you do not. 20 kg per category personal-use limits. <a href="/canada-food-rules/">Canada rules →</a></p></div>
+    <div class="card"><h3>China</h3><p>Meat in any form and fresh fruit are prohibited in passenger baggage and confiscated. <a href="/china-food-rules/">China rules →</a></p></div>
+    <div class="card"><h3>UAE</h3><p>Most personal foods accepted — but homemade cooked food is on Dubai Customs' banned list. <a href="/uae-food-rules/">UAE rules →</a></p></div>
     <div class="card"><h3>India</h3><p>The arrival declaration asks about meat, dairy and seeds/plants by name — declare them. <a href="/india-food-rules/">India rules →</a></p></div>
   </div>
   <p class="eyebrow">From home</p>
@@ -366,7 +376,7 @@ PAGES["australia-food-rules/index.html"] = page(
 
 PAGES["uk-meat-dairy-ban/index.html"] = page(
     "UK Meat & Dairy Ban — What Changed on 12 April 2025",
-    "Since 12 April 2025 you cannot bring meat or dairy from the EU into Great Britain — and from most non-EU countries it was already banned. Cheese, butter, ghee, yoghurt, mithai: what is caught, what is exempt.",
+    "Can you bring cheese or meat into the UK? Since 12 April 2025 meat and dairy are banned from the EU too. What is caught — ghee and mithai included — and exempt.",
     "/uk-meat-dairy-ban/", """
 <section class="hero"><h1>The UK ban: <span>no meat, no dairy, no exceptions for cheese</span></h1>
 <p class="lede">On 12 April 2025, Great Britain extended its personal-import ban to the EU: because of foot-and-mouth disease in Europe, meat and dairy can no longer travel in your luggage from the EU either. From most non-EU countries, the ban was already there.</p></section>
@@ -562,7 +572,7 @@ PAGES["seeds-plants-honey/index.html"] = page(
 
 PAGES["japan-food-rules/index.html"] = page(
     "Japan Food Rules — No Meat, No Most Fresh Fruit (MAFF Quarantine)",
-    "Japan's Animal Quarantine Service bans meat products without a Japan inspection certificate — jerky, ham, sausages included — and the Plant Protection Station bans most fresh fruit and vegetables. Penalty: up to 3 years or ¥3 million.",
+    "Can you bring meat or fruit into Japan? MAFF bans meat without a Japan inspection certificate and most fresh produce. Penalty: up to 3 years or ¥3 million.",
     "/japan-food-rules/", """
 <section class="hero"><h1>Japan: <span>meat and fresh produce stop at quarantine</span></h1>
 <p class="lede">Japan runs two quarantine gates — animal and plant — and both are strict. The rule travellers miss: a small amount, vacuum packing and a duty-free receipt change nothing.</p></section>
@@ -583,7 +593,7 @@ PAGES["japan-food-rules/index.html"] = page(
 
 PAGES["singapore-food-rules/index.html"] = page(
     "Singapore Food Rules — SFA Limits: 5 kg Meat, Approved Countries Only",
-    "Singapore allows travellers food for private consumption within SFA limits: meat up to 5 kg from approved countries only, fish and seafood up to 5 kg, up to 30 shell eggs from approved sources. The full limit table, checked 5 December 2026.",
+    "Can you bring food into Singapore? SFA limits: meat up to 5 kg from approved countries only, fish 5 kg, 30 shell eggs. Full limit table inside.",
     "/singapore-food-rules/", """
 <section class="hero"><h1>Singapore: <span>a limits system, not a ban</span></h1>
 <p class="lede">Singapore is the opposite of Japan: most food can come in for your own consumption — but every category has a quantity limit, and meat has an approved-country list that decides everything.</p></section>
@@ -609,7 +619,7 @@ PAGES["singapore-food-rules/index.html"] = page(
 
 PAGES["india-food-rules/index.html"] = page(
     "India Food Rules — What the Customs Declaration Actually Asks",
-    "India's arrival declaration names meat and dairy products and seeds, plants and fruits directly, and CBIC's traveller guide lists plants and their produce as restricted goods. What to declare, what is restricted, what packaged food passes.",
+    "India's customs form asks about meat, dairy, seeds, plants and fruit by name. What to declare, what CBIC restricts, and what packaged food passes.",
     "/india-food-rules/", """
 <section class="hero"><h1>India: <span>the form names food twice</span></h1>
 <p class="lede">India is not a declare-everything biosecurity state like Australia — but its customs declaration asks two food questions by name, and plant material sits on the restricted-goods list. Answer both honestly.</p></section>
@@ -628,6 +638,101 @@ PAGES["india-food-rules/index.html"] = page(
 <p>CBIC publishes no single traveller fine figure for food, so this site prints none: restricted or undeclared goods can be seized and penalised under the Customs Act — seized / fines under local law. Rules checked 5 December 2026 from CBIC's Guide for Travellers and the baggage declaration.</p>
 <p><a href="/">Check your item in the checker →</a></p>
 </section>""")
+
+
+def faq_ld(pairs):
+    data = {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in pairs]}
+    return '<script type="application/ld+json">' + json.dumps(data) + '</script>'
+
+PAGES["canada-food-rules/index.html"] = page(
+    "Can I Bring Food Into Canada? Declare All Food — Limits & Fines",
+    "Canada requires you to declare all food. CFIA personal-use limits are commonly 20 kg per category; undeclared food can cost up to CAD 1,300. What passes.",
+    "/canada-food-rules/", """
+<section class="hero"><h1>Canada: <span>declare all food, by law</span></h1>
+<p class="lede">Canada does not ban most traveller food outright — it makes you declare it. Every food item goes on the declaration, an officer decides, and the fine is for the food you did not mention.</p></section>
+<section>
+<h2>How much food can I bring into Canada?</h2>
+<p>For personal use, CFIA limits are commonly <strong>20 kg per food category per person</strong>, with exceptions such as <strong>5 dozen eggs</strong>. Over the personal-use limit, the excess stops being luggage and is treated as a commercial import. Whatever the amount, <strong>declare it</strong>: undeclared food can bring a monetary penalty of <strong>up to CAD 1,300</strong> and seizure. Declaring is never fined.</p>
+<h2>What usually happens to declared food</h2>
+<ul>
+<li><strong>Packaged snacks, chocolate, tea and coffee, spices, dates and dried fruit</strong> — declare; these are the low-risk pile and normally pass. <a href="/?item=dates&dest=canada#checker">Check dates → Canada</a></li>
+<li><strong>Cheese, ghee, honey, mithai</strong> — declare; dairy and animal products are inspected against origin rules. <a href="/?item=honey&dest=canada#checker">Check honey → Canada</a></li>
+<li><strong>Meat, homemade dishes, fresh fruit and vegetables, seeds</strong> — declare and expect the closest look; origin-country disease status can refuse them. <a href="/?item=cooked-meat&dest=canada#checker">Check a cooked meat dish → Canada</a></li>
+<li><strong>Baby formula and baby food</strong> — declare; commercially packaged infant food is treated gently. <a href="/baby-food-and-formula/">Baby food rules →</a></li>
+</ul>
+<h2>Questions travellers ask</h2>
+<h3>Do I have to declare packaged snacks in Canada?</h3>
+<p>Yes. Canada requires all food to be declared, packaged or not. Declaring costs an inspection; not declaring is what can cost up to CAD 1,300.</p>
+<h3>Can I bring homemade food into Canada?</h3>
+<p>Declare it and expect inspection — homemade food has no label or ingredient list an officer can verify, and meat or dairy content can be refused depending on origin. When in doubt, leave it out or declare it; never hide it.</p>
+<p>Official source: <a href="https://www.cbsa-asfc.gc.ca/services/fpa-apa/regs-eng.html">CBSA — Be aware and declare (food, plants and animals)</a>. Rules checked 5 December 2026. The officer at the border decides.</p>
+<p><a href="/">Check your item in the checker →</a> · <a href="/declare-it/">Fines compared →</a></p>
+</section>""", faq_ld([
+    ("Do I have to declare packaged snacks in Canada?", "Yes. Canada requires all food to be declared, packaged or not. Declaring costs an inspection; not declaring can cost a monetary penalty of up to CAD 1,300 and seizure."),
+    ("How much food can I bring into Canada for personal use?", "CFIA personal-use limits are commonly 20 kg per food category per person, with exceptions such as 5 dozen eggs. All food must be declared."),
+    ("Can I bring homemade food into Canada?", "Declare it and expect inspection. Homemade food cannot be verified by label, and meat or dairy content can be refused depending on origin. Declaring is never fined."),
+]))
+
+PAGES["china-food-rules/index.html"] = page(
+    "Can I Bring Food Into China? Meat & Fresh Fruit Are Prohibited",
+    "China prohibits meat in any form and fresh fruit in passenger baggage — they are confiscated. What to declare instead, and what packaged food passes.",
+    "/china-food-rules/", """
+<section class="hero"><h1>China: <span>meat and fresh fruit stop at customs</span></h1>
+<p class="lede">China's prohibited list for passenger baggage is blunt: meat in any form and fresh fruit do not come in with travellers. Vacuum packing, cooking or a duty-free receipt does not change the answer.</p></section>
+<section>
+<h2>Prohibited in passenger baggage</h2>
+<ul>
+<li><strong>Meat in any form</strong> — raw, cooked, dried (jerky), cured (sausages, salami) and canned meat, plus homemade dishes and frozen ready meals containing meat. <a href="/?item=jerky&dest=china#checker">Check jerky → China</a></li>
+<li><strong>Fresh fruit and vegetables.</strong> <a href="/?item=fresh-fruit&dest=china#checker">Check fresh fruit → China</a></li>
+<li><strong>Eggs in shell, seeds for planting, homemade cooked food, and meat-based pet food.</strong></li>
+</ul>
+<h2>Declare and usually keep</h2>
+<p>Cheese and other dairy, honey, dates and dried fruit, spices and masala, pickle, mithai, rice and lentils, dried herbs, canned vegetables or fish, dried fish and nuts sit in the declare pile in the checker — declare them and expect inspection. <a href="/?item=dates&dest=china#checker">Check dates → China</a></p>
+<h2>Generally allowed</h2>
+<p>Factory-sealed processed foods — biscuits and packaged snacks, chocolate, tea and coffee — and commercially packaged baby formula and baby food are the low-risk pile. Keep original sealed packaging on everything.</p>
+<h2>Questions travellers ask</h2>
+<h3>Can I bring canned meat or jerky into China?</h3>
+<p>No. China's prohibition covers meat in any form in passenger baggage, including canned and dried meat. It will be confiscated.</p>
+<h3>Can I bring honey, dates or spices into China?</h3>
+<p>Declare them. In this checker's summary of the official list they are declare-and-inspect items, not prohibited ones — the officer at the border makes the final decision.</p>
+<p>Official source: China customs (GACC) prohibited-items list for passenger baggage, via <a href="https://sydney.china-consulate.gov.cn/eng/zlgdt/previous2024b_/202208/t20220825_10752452.htm">MFA consulate guidance</a>. Rules checked 5 December 2026.</p>
+<p><a href="/">Check your item in the checker →</a> · <a href="/japan-food-rules/">Japan is stricter still →</a></p>
+</section>""", faq_ld([
+    ("Can I bring canned meat or jerky into China?", "No. China prohibits meat in any form in passenger baggage, including canned, dried, cooked and cured meat. It will be confiscated."),
+    ("Can I bring honey, dates or spices into China?", "Declare them. They are declare-and-inspect items in the official-list summary, not prohibited items; the officer at the border makes the final decision."),
+    ("Can I bring fresh fruit into China?", "No. Fresh fruit is on China's prohibited list for passenger baggage and is confiscated."),
+]))
+
+PAGES["uae-food-rules/index.html"] = page(
+    "Can I Bring Food Into the UAE? Personal Quantities & the Homemade Ban",
+    "The UAE accepts personal quantities of most foods, but homemade cooked food is on Dubai Customs' banned list. What to declare, what passes, what to leave.",
+    "/uae-food-rules/", """
+<section class="hero"><h1>UAE: <span>personal quantities pass — homemade does not</span></h1>
+<p class="lede">The UAE is one of the more accepting borders in this checker for packaged food in personal quantities. The surprise is homemade cooked food: Dubai Customs lists cooked and home-made foods among banned items for passenger luggage.</p></section>
+<section>
+<h2>Do not bring</h2>
+<ul>
+<li><strong>Homemade cooked food</strong> — home-cooked dishes are on Dubai Customs' banned-items list for passenger luggage. <a href="/?item=homemade-food&dest=uae#checker">Check homemade food → UAE</a></li>
+<li><strong>Commercial-looking quantities of anything</strong> — suitcase-scale food is treated as an import and needs permits, whatever it is.</li>
+</ul>
+<h2>Declare</h2>
+<p>Meat in its forms (raw, cooked, dried, cured, canned), fresh fruit and vegetables, rice and lentils, seeds for planting and pet food sit in the declare pile — declare them and expect questions about quantity and packaging. <a href="/?item=rice&dest=uae#checker">Check rice → UAE</a></p>
+<h2>Generally allowed in personal quantities</h2>
+<p>Dates and dried fruit, cheese and ghee, honey, eggs, whole spices and masala, pickle, mithai, chocolate and packaged snacks, tea and coffee, dried herbs, canned goods, dried fish, nuts, saffron, and baby formula and baby food. Keep factory-sealed packaging where you can — it is what makes an item easy to verify. <a href="/?item=dates&dest=uae#checker">Check dates → UAE</a></p>
+<h2>Questions travellers ask</h2>
+<h3>Can I bring homemade food into Dubai?</h3>
+<p>No — cooked and home-made foods are on Dubai Customs' banned-items list for passenger luggage. The same dish factory-sealed with a label is a different case; check it in the checker.</p>
+<h3>Can I bring dates, spices or mithai into the UAE?</h3>
+<p>Yes, in personal quantities. Dates, spices and milk sweets are in the allowed pile in this checker's summary of Dubai Customs traveller guidance.</p>
+<p>Official source: <a href="https://www.dubaicustoms.gov.ae/en/mobile/Pages/PermittedItems.aspx">Dubai Customs — Permitted Luggage &amp; Items</a>. Rules checked 5 December 2026. Check with your airline for cabin-bag liquid limits, and remember the officer at the border decides.</p>
+<p><a href="/">Check your item in the checker →</a> · <a href="/spices-pickles-homemade/">The South Asian packing list →</a></p>
+</section>""", faq_ld([
+    ("Can I bring homemade food into Dubai?", "No. Cooked and home-made foods are on Dubai Customs' banned-items list for passenger luggage."),
+    ("Can I bring dates, spices or mithai into the UAE?", "Yes, in personal quantities. Dates, spices and milk sweets are allowed in the checker's summary of Dubai Customs traveller guidance."),
+    ("How much food can I bring into the UAE?", "Personal quantities of most foods are accepted. Commercial-looking quantities are treated as imports and need permits."),
+]))
 
 PAGES["matrix/index.html"] = page(
     "Full Matrix — Every Food × Every Destination | CanIPackIt",
@@ -657,7 +762,7 @@ PAGES["matrix/index.html"] = page(
 
 PAGES["about/index.html"] = page(
     "About CanIPackIt — How the Verdicts Are Decided",
-    "CanIPackIt turns official biosecurity rules — Australia's DAFF, MPI, CBP/APHIS, GOV.UK, EU regulations, Japan MAFF, Singapore SFA, India CBIC — into pack / declare / don't-bring answers for 34 foods and 16 destinations, each verdict drawn from the destination's official biosecurity or customs authority — linked where the authority publishes a traveller page.",
+    "How CanIPackIt decides pack, declare or don't-bring for 34 foods and 16 destinations — from DAFF, MPI, CBP/APHIS, GOV.UK, EU, MAFF, SFA and CBIC rules.",
     "/about/", f"""
 <section class="hero"><h1>About <span>CanIPackIt</span></h1></section>
 <section>

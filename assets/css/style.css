@@ -249,3 +249,25 @@ button,input,select,textarea{font:inherit}
   .pack-group,.pack-chip,.chip-banned,.chip-declare,.chip-allowed{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{font-size:12pt}
 }
+
+/* 11 Dec enhancement: search, quick-picks, compare strip */
+.cp-search-row{margin:var(--s2) 0 0}
+.cp-search-row label{font-weight:700;font-size:.92rem;display:block}
+.cp-search-row input{width:100%;margin-top:6px;padding:13px 14px;border:2px solid var(--brand);border-radius:var(--r-s);font-size:1rem;background:#fff;color:var(--ink);min-height:48px}
+.quick-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px;align-items:center}
+.quick-row .small{font-weight:700;color:var(--brand-ink)}
+.quick-chip{background:#fff;color:var(--brand-ink);border:1.5px solid var(--brand);border-radius:var(--r-pill);padding:8px 14px;font-size:.92rem;font-weight:650;cursor:pointer;min-height:44px;transition:background .18s var(--ease),color .18s var(--ease)}
+.quick-chip:hover{background:var(--brand);color:#fff}
+.compare{margin:var(--s3) 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--sh-1);padding:var(--s2) var(--s3);color:var(--ink)}
+.compare h3{margin:.2em 0 .3em}
+.compare-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.compare-chip{border:none;border-radius:var(--r-pill);padding:9px 13px;font-size:.88rem;font-weight:700;color:#fff;cursor:pointer;min-height:44px;opacity:.92;transition:transform .18s var(--ease),opacity .18s var(--ease)}
+.compare-chip:hover{opacity:1;transform:translateY(-1px)}
+.compare-chip.is-current{outline:3px solid var(--ink);outline-offset:2px;opacity:1}
+.cp-copy{margin-left:0}
+@media (prefers-reduced-motion:reduce){.compare-chip:hover{transform:none}}
+/* Checker sits inside the deep hero band: force ink text on its white panel
+   (headings, labels and verdict advice were inheriting hero white). */
+.hero-home .tool{color:var(--ink)}
+.hero-home .tool .eyebrow{color:var(--brand-ink)}
+.hero-home .tool h2,.hero-home .tool h3{color:var(--ink)}
