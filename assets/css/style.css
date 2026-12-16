@@ -271,3 +271,29 @@ button,input,select,textarea{font:inherit}
 .hero-home .tool{color:var(--ink)}
 .hero-home .tool .eyebrow{color:var(--brand-ink)}
 .hero-home .tool h2,.hero-home .tool h3{color:var(--ink)}
+
+
+/* DESIGN REBUILD 16DEC batch7b — CanIPackIt: luggage tag + customs stamp.
+   Solid deep field (no gradient wall), dashed perforation, checker as a
+   punched luggage tag, verdict chips as ink stamps. Brand #AD1457 kept. */
+.hero-home{background:var(--brand-deep);padding-top:clamp(36px,5vw,56px);position:relative}
+.hero-home::after{content:"";position:absolute;left:0;right:0;bottom:14px;border-bottom:3px dashed rgba(255,255,255,.45)}
+.hero-home h1{max-width:15em}
+.hero-home h1 span{color:#FFC2DA;text-decoration:underline dashed rgba(255,194,218,.7) 3px;text-underline-offset:9px}
+.hero-home .lede{max-width:58ch}
+.tool#checker,.hero-home .tool{background:#fff;border-radius:10px;box-shadow:0 26px 50px -24px rgba(0,0,0,.55);position:relative;padding:clamp(20px,3vw,34px)}
+.tool#checker::before{content:"";position:absolute;top:18px;right:22px;width:20px;height:20px;border-radius:50%;background:var(--brand-deep);box-shadow:inset 0 0 0 4px #fff,0 0 0 2px var(--line)}
+.chip-allowed,.chip-declare,.chip-banned,.tag-allowed,.tag-declare,.tag-banned{border:2px solid currentColor;border-radius:4px;font-weight:800;transform:rotate(-1.2deg)}
+.card{border-radius:8px;border-top:5px solid var(--brand);box-shadow:0 10px 26px -18px rgba(87,9,44,.45);transition:transform .18s var(--ease)}
+.card:hover{transform:translateY(-3px)}
+.proof .stat b,.stats .stat b{font-variant-numeric:tabular-nums}
+.quick-chip{border-radius:6px;border-style:dashed}
+.site-head{border-bottom:3px solid var(--brand)}
+
+.eyebrow,.kicker{text-transform:none;letter-spacing:.02em;font-size:13.5px}
+.eyebrow::before{content:"";display:inline-block;width:9px;height:9px;background:var(--brand);margin-right:9px;vertical-align:-1px}
+.on-deep .eyebrow::before,.hero-home .eyebrow::before,.hero-band .eyebrow::before,.closing-band .eyebrow::before{background:#fff}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+::selection{background:var(--brand);color:#fff}
+.ad-slot.native-slot{min-height:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
